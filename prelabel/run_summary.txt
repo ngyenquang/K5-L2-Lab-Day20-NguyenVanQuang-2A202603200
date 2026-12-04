@@ -1,0 +1,10 @@
+c01: traffic_light 5, traffic_sign 4, drivable 1, lane 1, crosswalk 1
+c02: traffic_light 4, traffic_sign 2, drivable 1, lane 1, crosswalk 0  (bỏ 3 đèn không thấy bóng sáng)
+c03: traffic_light 5, traffic_sign 6, drivable 0, lane 0, crosswalk 1  (bỏ 5 đèn không thấy bóng sáng)
+c04: traffic_light 4, traffic_sign 3, drivable 1, lane 2, crosswalk 0
+c05: traffic_light 0, traffic_sign 1, drivable 1, lane 6, crosswalk 0  (bỏ 1 đèn không thấy bóng sáng)
+c06: traffic_light 0, traffic_sign 0, drivable 1, lane 3, crosswalk 0
+c07: traffic_light 0, traffic_sign 0, drivable 1, lane 4, crosswalk 0
+c08: traffic_light 0, traffic_sign 3, drivable 1, lane 0, crosswalk 0
+c09: traffic_light 0, traffic_sign 1, drivable 1, lane 0, crosswalk 0
+c10: traffic_light 0, traffic_sign 1, drivable 1, lane 7, crosswalk 0

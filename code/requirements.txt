@@ -1,0 +1,11 @@
+# Môi trường chạy code/prelabel.py (Python 3.12, CPU)
+# torch CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+ultralytics
+onnxruntime
+transformers
+scipy
+opencv-python-headless
+numpy
+pillow
+# cvat-sdk chỉ cần nếu tạo task / import bằng script

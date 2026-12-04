@@ -7,64 +7,102 @@ Cách làm trên CVAT (để so được cả thuộc tính):
   4. python code/prelabel_acceptance.py --pre base.xml --fixed fixed.xml
   (Dùng thẳng file prelabel.xml làm --pre cũng được, nhưng khi đó bỏ qua so thuộc tính.)
 
-Ghép track: mỗi track box của pre ghép với track box của fixed có IoU trung bình cao nhất trên các frame
-chung (>= --iou, mặc định 0.5). Nhiều track pre ghép vào cùng 1 track fixed = model làm đứt ID
--> mỗi mảnh thừa tính 1 ID switch của model.
+Ghép theo TỪNG FRAME, cùng kiểu hình: ở frame f, hình pre "khớp" hình fixed nếu
+  box: IoU >= --iou (0.5) hoặc tâm cách <= 0.5 lần chiều cao box (đèn/biển ~20 px bị dời vẫn là cùng vật)
+  polygon (drivable, crosswalk): IoU vùng phủ >= --iou
+  polyline (lane): lệch ngang trung bình <= 20 px trên đoạn y chung
+  - Mỗi track pre ghép với track fixed khớp nhiều frame nhất (ghép chính).
+  - Nhiều track pre vào cùng 1 track fixed (ở các frame khác nhau) = model làm ĐỨT ID của 1 vật.
+  - 1 track pre khớp track fixed này ở đầu clip và track fixed khác ở cuối clip = model GỘP NHẦM
+    2 vật vào 1 ID (QCV-21); người đã tách ra -> track fixed thứ hai không tính là bỏ sót.
 
-  giữ  (accept): ghép được, cùng lớp, IoU >= 0.9 ở mọi frame chung, cùng khoảng frame, cùng thuộc tính,
-                 không bị gộp với mảnh khác
+  giữ  (accept): cùng lớp, hình gần như không đổi ở mọi frame chung (box/polygon IoU >= 0.9, polyline lệch
+                 <= 3 px), cùng khoảng frame, cùng thuộc tính, không đứt/gộp
   sửa  (edit)  : ghép được nhưng khác ít nhất 1 điều trên
-  xoá  (delete): không ghép được track nào trong fixed
-  bỏ sót (missed): track trong fixed không ghép với track pre nào (người vẽ thêm, kể cả lane/drivable...)
+  xoá  (delete): không khớp track fixed nào
+  bỏ sót (missed): track fixed không ứng với track pre nào (người vẽ thêm, kể cả lane/drivable...)
 """
 import argparse
 from collections import Counter
 
 from cvat_xml import box_iou, center_dist, load_tracks
+from road_seg import polygon_iou, polyline_dist
 
-KEEP_IOU = 0.9
-MAX_CENTER_DIST = 0.5  # đèn/biển nhỏ ~20 px: sửa lệch 15 px đã làm IoU < 0.5 nhưng vẫn là cùng vật
+KEEP_IOU = 0.9          # box / polygon: giữ nguyên khi IoU >= 0.9 ở mọi frame
+KEEP_LINE_PX = 3.0      # polyline: giữ nguyên khi lệch ngang trung bình <= 3 px ở mọi frame
+MAX_CENTER_DIST = 0.5   # box nhỏ bị dời vẫn là cùng vật
+MATCH_LINE_PX = 20.0    # polyline: cùng 1 vạch khi lệch ngang trung bình <= 20 px
+SHAPE = (720, 1280)     # kích thước frame (để tính IoU polygon)
 
 
-def match(pre, fixed, min_iou):
-    """-> {pre_index: (fixed_index, mean_iou)}
+def same_object(kind, a, b, min_iou):
+    if kind == "box":
+        return box_iou(a, b) >= min_iou or center_dist(a, b) <= MAX_CENTER_DIST
+    if kind == "polygon":
+        return polygon_iou(a, b, SHAPE) >= min_iou
+    return polyline_dist(a, b) <= MATCH_LINE_PX
 
-    Ứng viên: IoU trung bình >= min_iou, HOẶC tâm box cách nhau trung bình <= 0.5 lần chiều cao box
-    (vật nhỏ bị người dời vị trí vẫn là 'sửa' chứ không thành 'xoá' + 'bỏ sót').
-    Ghép tham lam từ cặp tốt nhất. Nhiều track pre chỉ được vào cùng 1 track fixed khi chúng KHÔNG cùng
-    xuất hiện ở frame nào (mảnh đứt của cùng một vật nối tiếp nhau theo thời gian; hai đèn cạnh nhau
-    trên cùng giá đèn thì xuất hiện cùng lúc nên không bị gộp nhầm).
-    """
-    cands = []
-    for i, p in enumerate(pre):
-        for j, q in enumerate(fixed):
-            if q["type"] != "box":
-                continue
-            common = set(p["frames"]) & set(q["frames"])
-            if not common:
-                continue
-            m = sum(box_iou(p["frames"][f]["geom"], q["frames"][f]["geom"]) for f in common) / len(common)
-            d = sum(center_dist(p["frames"][f]["geom"], q["frames"][f]["geom"]) for f in common) / len(common)
-            if m >= min_iou or d <= MAX_CENTER_DIST:
-                cands.append((m, -d, i, j))
-    out, taken = {}, {}  # taken[j] = set các frame đã có track pre ghép vào j
-    for m, _, i, j in sorted(cands, reverse=True):
-        frames_i = set(pre[i]["frames"])
-        if i in out or frames_i & taken.get(j, set()):
-            continue
-        out[i] = (j, m)
-        taken.setdefault(j, set()).update(frames_i)
+
+def geom_quality(kind, a, b):
+    """-> (điểm, có coi là giữ nguyên không)"""
+    if kind == "box":
+        v = box_iou(a, b)
+        return v, v >= KEEP_IOU
+    if kind == "polygon":
+        v = polygon_iou(a, b, SHAPE)
+        return v, v >= KEEP_IOU
+    v = polyline_dist(a, b)
+    return v, v <= KEEP_LINE_PX
+
+
+def good_frames(p, q, min_iou):
+    """các frame mà hình của p và q là cùng một vật"""
+    out = set()
+    for f in set(p["frames"]) & set(q["frames"]):
+        if same_object(p["type"], p["frames"][f]["geom"], q["frames"][f]["geom"], min_iou):
+            out.add(f)
     return out
 
 
-def classify(p, q, n_fragments, compare_attrs):
+def match(pre, fixed, min_iou):
+    """-> primary {i: j}, splits {i: [j, ...]}"""
+    good = {}
+    for i, p in enumerate(pre):
+        for j, q in enumerate(fixed):
+            if q["type"] == p["type"]:
+                g = good_frames(p, q, min_iou)
+                if len(g) >= min(2, len(p["frames"])):
+                    good[i, j] = g
+    primary, taken = {}, {}  # taken[j] = frame của j đã có track pre nhận
+    for (i, j), g in sorted(good.items(), key=lambda kv: -len(kv[1])):
+        if i in primary or g & taken.get(j, set()):
+            continue
+        primary[i] = j
+        taken.setdefault(j, set()).update(g)
+    splits = {}
+    for j in range(len(fixed)):
+        if j in taken:
+            continue
+        for i, pj in primary.items():
+            g = good.get((i, j))
+            if g and not g & good[i, pj]:
+                splits.setdefault(i, []).append(j)
+                taken[j] = g
+                break
+    return primary, splits
+
+
+def classify(p, q, n_fragments, n_split, compare_attrs):
     reasons = []
     if p["label"] != q["label"]:
         reasons.append(f"đổi lớp {p['label']}->{q['label']}")
     common = set(p["frames"]) & set(q["frames"])
-    worst = min(box_iou(p["frames"][f]["geom"], q["frames"][f]["geom"]) for f in common)
-    if worst < KEEP_IOU:
-        reasons.append(f"sửa hình (IoU thấp nhất {worst:.2f})")
+    qual = [geom_quality(p["type"], p["frames"][f]["geom"], q["frames"][f]["geom"]) for f in common]
+    if not all(ok for _, ok in qual) and not n_split:
+        if p["type"] == "polyline":
+            reasons.append(f"sửa hình (lệch tối đa {max(v for v, _ in qual):.1f} px)")
+        else:
+            reasons.append(f"sửa hình (IoU thấp nhất {min(v for v, _ in qual):.2f})")
     span_p = (min(p["frames"]), max(p["frames"]))
     span_q = (min(q["frames"]), max(q["frames"]))
     if span_p != span_q:
@@ -74,7 +112,9 @@ def classify(p, q, n_fragments, compare_attrs):
     if any(p["frames"][f]["occluded"] != q["frames"][f]["occluded"] for f in common):
         reasons.append("sửa occluded")
     if n_fragments > 1:
-        reasons.append(f"gộp {n_fragments} mảnh thành 1 track (nối ID)")
+        reasons.append(f"nối {n_fragments} mảnh thành 1 track (model đứt ID)")
+    if n_split:
+        reasons.append(f"tách thành {n_split + 1} track (model gộp {n_split + 1} vật vào 1 ID)")
     return ("edit", "; ".join(reasons)) if reasons else ("accept", "")
 
 
@@ -84,25 +124,29 @@ def main():
     ap.add_argument("--fixed", required=True, help="export sau khi người đã sửa")
     ap.add_argument("--first", type=int, default=10, help="số track đầu để đếm theo đề (mặc định 10)")
     ap.add_argument("--iou", type=float, default=0.5)
+    ap.add_argument("--labels", nargs="*", help="chỉ chấm các lớp này (vd: --labels lane drivable crosswalk)")
     args = ap.parse_args()
 
-    pre = sorted(load_tracks(args.pre), key=lambda t: (min(t["frames"]), t["id"]))
-    fixed = load_tracks(args.fixed)
+    keep = (lambda t: t["label"] in args.labels) if args.labels else (lambda t: True)
+    pre = sorted(filter(keep, load_tracks(args.pre)), key=lambda t: (min(t["frames"]), t["id"]))
+    fixed = list(filter(keep, load_tracks(args.fixed)))
     compare_attrs = any(s["attrs"] for t in pre for s in t["frames"].values())
-    m = match(pre, fixed, args.iou)
-    fragments = Counter(j for j, _ in m.values())
+    primary, splits = match(pre, fixed, args.iou)
+    fragments = Counter(primary.values())
 
     rows = []
     for i, p in enumerate(pre):
-        if i not in m:
+        if i not in primary:
             rows.append((p, "delete", "", "không còn trong bản sửa"))
             continue
-        j, miou = m[i]
-        kind, why = classify(p, fixed[j], fragments[j], compare_attrs)
-        rows.append((p, kind, f"#{fixed[j]['id']} (IoU {miou:.2f})", why))
-    matched_fixed = set(fragments)
-    missed = [q for j, q in enumerate(fixed) if j not in matched_fixed]
-    id_switch = sum(k - 1 for k in fragments.values())
+        j = primary[i]
+        kind, why = classify(p, fixed[j], fragments[j], len(splits.get(i, [])), compare_attrs)
+        to = ", ".join(f"#{fixed[k]['id']}" for k in [j] + splits.get(i, []))
+        rows.append((p, kind, to, why))
+    used = set(primary.values()) | {j for js in splits.values() for j in js}
+    missed = [q for j, q in enumerate(fixed) if j not in used]
+    n_broken = sum(k - 1 for k in fragments.values())
+    n_merged = sum(len(js) for js in splits.values())
 
     def summary(sub, n_missed):
         c = Counter(k for _, k, _, _ in sub)
@@ -116,7 +160,8 @@ def main():
     print("\n| Phạm vi | Track pre | Giữ | Sửa | Xoá | Bỏ sót |\n|---|---|---|---|---|---|")
     print(f"| {args.first} track đầu " + summary(rows[:args.first], "—"))
     print("| Toàn clip " + summary(rows, len(missed)))
-    print(f"\nID switch của model trước khi sửa (mảnh track bị người gộp lại): {id_switch}")
+    print(f"\nID switch của model trước khi sửa: {n_broken + n_merged} "
+          f"({n_broken} lần đứt ID một vật, {n_merged} lần gộp nhầm 2 vật vào 1 ID)")
     print("Bỏ sót theo lớp:", dict(Counter(q["label"] for q in missed)) or "không")
 
     print("\n| # | Lớp | Frame | Kết quả | Ghép với | Lý do |\n|---|---|---|---|---|---|")
@@ -125,7 +170,7 @@ def main():
         print(f"| {p['id']}{mark} | {p['label']} | f{min(p['frames'])}-{max(p['frames'])} | {kind} | {to} | {why} |")
     for q in missed:
         print(f"| — | {q['label']} | f{min(q['frames'])}-{max(q['frames'])} | missed | #{q['id']} | người vẽ thêm |")
-    print("\n(* = nằm trong 10 track đầu, xếp theo frame xuất hiện)")
+    print(f"\n(* = nằm trong {args.first} track đầu, xếp theo frame xuất hiện)")
 
 
 if __name__ == "__main__":

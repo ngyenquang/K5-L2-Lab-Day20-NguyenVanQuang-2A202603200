@@ -17,3 +17,4 @@ raw/
 frames/
 contact_sheet.jpg
 prelabel/*.jpg
+prelabel_cache/
