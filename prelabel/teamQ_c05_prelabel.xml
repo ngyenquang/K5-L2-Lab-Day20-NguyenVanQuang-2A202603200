@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <size>20</size>
+      <labels>
+        <label>
+          <name>traffic_light</name>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="auto">
+    <box frame="5" keyframe="1" outside="0" occluded="0" xtl="131.71" ytl="313.51" xbr="187.65" ybr="461.49" z_order="0" />
+    <box frame="7" keyframe="1" outside="0" occluded="0" xtl="107.07" ytl="303.68" xbr="157.18" ybr="449.36" z_order="0" />
+    <box frame="8" keyframe="1" outside="1" occluded="0" xtl="107.07" ytl="303.68" xbr="157.18" ybr="449.36" z_order="0" />
+  </track>
+</annotations>

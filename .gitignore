@@ -16,3 +16,4 @@ __pycache__/
 raw/
 frames/
 contact_sheet.jpg
+prelabel/*.jpg

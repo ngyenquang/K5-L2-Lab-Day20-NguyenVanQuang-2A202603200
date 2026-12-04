@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <size>20</size>
+      <labels>
+        <label>
+          <name>traffic_light</name>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+        </label>
+      </labels>
+    </task>
+  </meta>
+</annotations>

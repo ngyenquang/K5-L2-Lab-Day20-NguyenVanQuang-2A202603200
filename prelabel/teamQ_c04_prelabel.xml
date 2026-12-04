@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <size>20</size>
+      <labels>
+        <label>
+          <name>traffic_light</name>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="auto">
+    <box frame="1" keyframe="1" outside="0" occluded="0" xtl="593.76" ytl="379.31" xbr="606.65" ybr="392.24" z_order="0" />
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="560.17" ytl="373.62" xbr="609.01" ybr="388.25" z_order="0" />
+    <box frame="3" keyframe="1" outside="0" occluded="0" xtl="596.84" ytl="371.52" xbr="609.62" ybr="384.11" z_order="0" />
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="598.75" ytl="366.11" xbr="610.82" ybr="379.77" z_order="0" />
+    <box frame="5" keyframe="1" outside="0" occluded="0" xtl="600.91" ytl="359.79" xbr="613.44" ybr="373.73" z_order="0" />
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="602.58" ytl="352.49" xbr="615.19" ybr="367.25" z_order="0" />
+    <box frame="7" keyframe="1" outside="0" occluded="0" xtl="604.15" ytl="345.09" xbr="617.93" ybr="359.36" z_order="0" />
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="605.88" ytl="335.55" xbr="620.94" ybr="350.85" z_order="0" />
+    <box frame="10" keyframe="1" outside="0" occluded="0" xtl="611.58" ytl="316.27" xbr="628.07" ybr="332.44" z_order="0" />
+    <box frame="11" keyframe="1" outside="0" occluded="0" xtl="566.09" ytl="303.79" xbr="631.70" ybr="322.29" z_order="0" />
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="566.86" ytl="292.25" xbr="637.75" ybr="313.11" z_order="0" />
+    <box frame="13" keyframe="1" outside="0" occluded="0" xtl="567.63" ytl="279.14" xbr="640.37" ybr="307.06" z_order="0" />
+    <box frame="15" keyframe="1" outside="0" occluded="0" xtl="627.36" ytl="259.91" xbr="646.78" ybr="280.34" z_order="0" />
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="631.20" ytl="245.79" xbr="650.46" ybr="267.14" z_order="0" />
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="635.22" ytl="228.52" xbr="658.06" ybr="252.39" z_order="0" />
+    <box frame="18" keyframe="1" outside="1" occluded="0" xtl="635.22" ytl="228.52" xbr="658.06" ybr="252.39" z_order="0" />
+  </track>
+  <track id="1" label="traffic_light" source="auto">
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="563.25" ytl="334.49" xbr="620.67" ybr="351.50" z_order="0" />
+    <box frame="9" keyframe="1" outside="0" occluded="0" xtl="563.81" ytl="324.35" xbr="623.61" ybr="340.81" z_order="0" />
+    <box frame="10" keyframe="1" outside="1" occluded="0" xtl="563.81" ytl="324.35" xbr="623.61" ybr="340.81" z_order="0" />
+  </track>
+  <track id="2" label="traffic_light" source="auto">
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="768.84" ytl="448.71" xbr="783.60" ybr="491.66" z_order="0" />
+    <box frame="18" keyframe="1" outside="0" occluded="0" xtl="781.64" ytl="446.46" xbr="796.94" ybr="481.16" z_order="0" />
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="796.30" ytl="438.95" xbr="811.16" ybr="477.93" z_order="0" />
+  </track>
+  <track id="3" label="traffic_light" source="auto">
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="572.26" ytl="226.99" xbr="657.81" ybr="254.25" z_order="0" />
+    <box frame="18" keyframe="1" outside="0" occluded="0" xtl="570.91" ytl="209.91" xbr="662.99" ybr="240.20" z_order="0" />
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="577.29" ytl="191.11" xbr="667.99" ybr="219.27" z_order="0" />
+  </track>
+</annotations>
