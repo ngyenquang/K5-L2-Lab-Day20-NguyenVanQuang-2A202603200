@@ -1,0 +1,6 @@
+ec_id,clip,frame,description,annotator_choices,triage_category,cr_id,note
+EC-01,c01,f00-f19,"Đèn tín hiệu dưới gầm cầu vượt ban đêm bị chói/nhỏ và đèn hướng cắt ngang ở mép trái",,,,Mở từ Pilot
+EC-02,c02,f00-f19,"Dòng xe máy dày đặc che vạch làn (overlap): drivable vẽ trùm dưới xe hay cắt vòng tránh từng xe; vạch bị che > 3 frame xử lý sao",,,,Mở từ Pilot
+EC-03,c03,f00-f19,"Biển phụ dưới biển chính (c03), biển chỉ dẫn xanh lớn trên cao & đèn đếm ngược (c04): tách box hay gộp; đèn đếm ngược không có màu riêng chọn color gì",,,,Mở từ Pilot
+EC-04,c06,f00-f19,"Vùng không gán: chữ/logo camera VIETMAP/clideo.com ở đáy c06 và nắp capo c06, c08 — đường cắt đáy của drivable và lane",,,,Mở từ Pilot
+EC-05,c08,f00-f19,"Đường nhỏ không vạch (c08, c09, c10): khi mép đường không có vạch sơn thì chỉ gán drivable hay gán thêm road_curb",,,,Mở từ Pilot
