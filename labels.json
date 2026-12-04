@@ -26,7 +26,7 @@
   },
   {
     "name": "traffic_light",
-    "type": "box",
+    "type": "rectangle",
     "attributes": [
       {
         "name": "color",
@@ -39,7 +39,7 @@
   },
   {
     "name": "traffic_sign",
-    "type": "box",
+    "type": "rectangle",
     "attributes": [
       {
         "name": "group",
