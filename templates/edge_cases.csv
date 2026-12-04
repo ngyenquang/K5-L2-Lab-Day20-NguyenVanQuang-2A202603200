@@ -1,0 +1,6 @@
+ec_id,clip,frame,description,annotator_choices,triage_category,proposed_cr_id,notes
+EC-01,clip_01,f12-f18,"Ví dụ: Vạch đứt bị xe che 4 frame rồi xuất hiện lại","An: nối cùng ID | Bình: tạo track mới",B,CR-Nhom1-01,
+EC-02,,,,,,,
+EC-03,,,,,,,
+EC-04,,,,,,,
+EC-05,,,,,,,

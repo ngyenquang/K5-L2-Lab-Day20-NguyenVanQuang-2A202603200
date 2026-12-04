@@ -1,0 +1,13 @@
+# Video & dữ liệu thô (không commit theo quy định lab)
+*.mp4
+*.avi
+*.mov
+*.mkv
+clips/
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
