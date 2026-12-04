@@ -43,8 +43,8 @@
 ## 5. Xác nhận thành viên nhóm
 | STT | Họ và tên | MSSV | Vai trò | Trạng thái xác nhận |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | Nguyễn Văn Quang | `2A202603200` | Thành viên | Chờ xác nhận |
-| 2 | Phạm Tiến Phát | `2A202603063` | Thành viên | Chờ xác nhận |
-| 3 | Phạm Hữu Hưng | `2A202603087` | Thành viên | Chờ xác nhận |
-| 4 | Lê Việt Long | `2A202603043` | Thành viên | Chờ xác nhận |
-| 5 | Nguyễn Thành Tài | `2A202603038` | Thành viên | Chờ xác nhận |
+| 1 | Lê Việt Long | `2A202603043` | Data Lead + Annotator | Chờ xác nhận |
+| 2 | Phạm Tiến Phát | `2A202603063` | AI Pre-label Engineer + Annotator | Đã áp dụng (Pre-label) |
+| 3 | Phạm Hữu Hưng | `2A202603087` | IAA Engineer + Annotator | Đã áp dụng (Round 1) |
+| 4 | Nguyễn Thành Tài | `2A202603038` | Guideline Owner | Đã xác nhận |
+| 5 | Nguyễn Văn Quang | `2A202603200` | QC Reviewer | Chờ xác nhận |

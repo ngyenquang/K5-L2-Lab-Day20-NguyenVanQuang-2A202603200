@@ -1,6 +1,7 @@
 ec_id,clip,frame,description,annotator_choices,triage_category,cr_id,note
-EC-01,c01,f00-f19,"Đèn tín hiệu dưới gầm cầu vượt ban đêm bị chói/nhỏ và đèn hướng cắt ngang ở mép trái",,,,Mở từ Pilot
-EC-02,c02,f00-f19,"Dòng xe máy dày đặc che vạch làn (overlap): drivable vẽ trùm dưới xe hay cắt vòng tránh từng xe; vạch bị che > 3 frame xử lý sao",,,,Mở từ Pilot
-EC-03,c03,f00-f19,"Biển phụ dưới biển chính (c03), biển chỉ dẫn xanh lớn trên cao & đèn đếm ngược (c04): tách box hay gộp; đèn đếm ngược không có màu riêng chọn color gì",,,,Mở từ Pilot
-EC-04,c06,f00-f19,"Vùng không gán: chữ/logo camera VIETMAP/clideo.com ở đáy c06 và nắp capo c06, c08 — đường cắt đáy của drivable và lane",,,,Mở từ Pilot
-EC-05,c08,f00-f19,"Đường nhỏ không vạch (c08, c09, c10): khi mép đường không có vạch sơn thì chỉ gán drivable hay gán thêm road_curb",,,,Mở từ Pilot
+EC-01,c01,f00-f19,"Đèn tín hiệu dưới gầm cầu vượt ban đêm bị chói/nhỏ và đèn hướng cắt ngang ở mép trái",,B,CR-01 (nháp),"Mở từ Pilot + Pre-label v1/v2 (c02, c03 còn giữ nhầm đèn mặt sau color=off); chờ đối chiếu IAA v0"
+EC-02,c02,f00-f19,"Dòng xe máy dày đặc che vạch làn (overlap) và che kín mặt đường (c03): drivable vẽ trùm dưới xe hay cắt vòng tránh; vạch bị che > 3 frame xử lý sao",,B,CR-03 (nháp),"Mở từ Pilot + Pre-label v2 (c03 không có drivable do xe che kín); chờ đối chiếu IAA v0"
+EC-03,c03;c04,f00-f19,"Biển phụ dưới biển chính (c03), biển chỉ dẫn xanh lớn & đèn LED/đếm ngược tối 1-3 frame (c03, c04): tách/gộp thế nào; đèn LED nhấp nháy giữ màu cũ hay gán off; labels.json thiếu nhóm biển phụ",,B,CR-02 (nháp),"Mở từ Pilot + Pre-label v1/v2 (đèn LED tối f12-f14 c03, thiếu nhóm supplementary); chờ đối chiếu IAA v0"
+EC-04,c06;c08,f00-f19,"Vùng không gán: chữ/logo camera VIETMAP/clideo.com ở đáy c06 và nắp capo c06, c08 — đường cắt đáy của drivable và lane (y=530 ở c06, y=665 ở c08)",,B,,"Mở từ Pilot; đã đo ngưỡng cắt thực tế ở Pre-label v2; chờ xác nhận khi chốt v1"
+EC-05,c08;c09;c10,f00-f19,"Đường nhỏ không vạch (c08, c09, c10) và mép vỉa hè dễ bị model nhận nhầm thành lane (c04): chỉ gán drivable hay gán thêm mép đường",,B,CR-03 (nháp),"Mở từ Pilot + Pre-label v2 (mép vỉa hè lọt ở c04, vạch mờ đứt đoạn ở c10); chờ đối chiếu IAA v0"
+EC-06,c03,f00-f19,"Mặt sau biển báo tròn sơn xanh/xám trên cột trái c03 trông giống biển hiệu lệnh/chỉ dẫn — vòng 1 review gán nhầm mandatory/indication",,B,CR-01 (nháp),"Phát hiện từ Pre-label v1/v2 (prelabel_report.md mục 4.1); guideline v0 chưa quy định rõ mặt sau biển"
