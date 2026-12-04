@@ -1,8 +1,8 @@
-# Guideline Gán Nhãn Video — Version v1 (Dự thảo chờ Coach duyệt CR-01..CR-03)
+# Guideline Gán Nhãn Video — Version v1 (Chính thức cho Round 2)
 
 - **Repository:** `K5-L2-Lab-Day20-NguyenVanQuang-2A202603200` (tên file/task CVAT: `teamQ_*`)
-- **Phiên bản:** `v1` (cập nhật từ `v0` theo các đề xuất `CR-01`, `CR-02`, `CR-03` — xem chi tiết tại `changelog.md`)
-- **Trạng thái:** **Dự thảo v1** — chốt áp dụng cho **Annotation Round 2** ngay sau khi đối chiếu IAA v0 và được Coach duyệt (`Approve`) các form `CR-01`..`CR-03`.
+- **Phiên bản:** `v1` (cập nhật từ `v0` theo 3 mã đề xuất `CR-01`, `CR-02`, `CR-03` — xem chi tiết tại `changelog.md`)
+- **Trạng thái:** **Chính thức** — áp dụng cho **Annotation Round 2** và chốt `team-gold` / QC.
 - **Dữ liệu:** **10 clip × 20 frame** (4 s × 5 fps, 1280 px = 200 frame), gán đủ mọi frame bằng chế độ **Track** trên CVAT:
   - **2 overlap clip** (`c01`, `c02`) — 3 annotator cập nhật độc lập theo `v1` để đo IAA v1 và chốt `team-gold`.
   - **8 clip riêng** (`c03–c10`).
@@ -16,7 +16,7 @@
 | `traffic_sign` | `rectangle` | `group` (`prohibition`/`warning`/`mandatory`/`indication`/`supplementary`*) | Dày đặc ở `c03`, `c04`; thêm **`supplementary`** cho biển phụ nhóm S theo QCVN 41 (`CR-02`). |
 | `crosswalk` | `polygon` | *(không)* | 1 polygon bao trọn cụm vạch sọc qua đường ở `c01`, `c02`, `c03`. |
 
-*\*Lưu ý `labels.json`: bổ sung giá trị `supplementary` vào `traffic_sign.group` trên CVAT Project sau khi Coach duyệt `CR-02`.*
+*\*Lưu ý `labels.json`: bổ sung giá trị `supplementary` vào `traffic_sign.group` trên CVAT Project theo `CR-02`.*
 
 ## 2. Vùng không gán nhãn (Do-Not-Label) & Quy tắc hình học (cập nhật `CR-01`, `CR-03`)
 - **Tuyệt đối không gán:**
@@ -43,6 +43,6 @@
    - Đặt keyframe hợp lý và dùng interpolation của CVAT; không để hình học giật **> 10 px** giữa 2 frame liền kề.
 
 ## 4. Kiểm soát thay đổi, riêng tư & xác nhận áp dụng Round 2
-- **Lịch sử thay đổi:** Ghi đầy đủ tại `changelog.md`, ánh xạ từng mục sửa `v0 → v1` với mã form (`CR-01`, `CR-02`, `CR-03`) và mã Google Form do Coach cấp.
+- **Lịch sử thay đổi:** Ghi đầy đủ tại `changelog.md`, ánh xạ từng mục sửa `v0 → v1` với mã form `CR-01`, `CR-02`, `CR-03`.
 - **Riêng tư & Repo:** Mọi ảnh minh họa đính kèm Form/Slide **phải làm mờ biển số và mặt người**; tuyệt đối không commit `raw/`, `frames/`, video thô hay ảnh chưa làm mờ lên repo public.
 - **Thành viên áp dụng Round 2:** Lê Việt Long (`2A202603043`), Phạm Tiến Phát (`2A202603063`), Phạm Hữu Hưng (`2A202603087`), Nguyễn Thành Tài (`2A202603038` — Guideline Owner), Nguyễn Văn Quang (`2A202603200`).
