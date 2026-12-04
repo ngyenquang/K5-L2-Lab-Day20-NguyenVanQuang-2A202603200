@@ -33,7 +33,9 @@ Hãy tạo file `TEAM_TASKS.md` tại thư mục gốc của repository, dùng �
 - `scripts/validate_frames.py`
 - `scripts/contact_sheet.py`
 
-### Thành viên 2 – AI Pre-label Engineer + Annotator
+### Thành viên 2 – PHẠM TIẾN PHÁT (AI Pre-label Engineer + Annotator)
+
+**Mã sinh viên** 2A202603063
 
 - [ ] Tìm hiểu và lựa chọn model pre-label phù hợp với taxonomy.
 - [ ] Chuẩn bị môi trường inference.
@@ -50,7 +52,9 @@ Hãy tạo file `TEAM_TASKS.md` tại thư mục gốc của repository, dùng �
 - Script inference và chuyển đổi định dạng nếu cần.
 - `prelabel_report.md`.
 
-### Thành viên 3 – IAA Engineer + Annotator
+### Thành viên 3 – Phạm Hữu Hưng (IAA Engineer + Annotator)
+
+**Mã sinh viên** 2A202603087
 
 - [ ] Chuẩn bị công cụ đo Inter-Annotator Agreement.
 - [ ] Thực hiện gán nhãn clip được phân công.
@@ -69,7 +73,9 @@ Hãy tạo file `TEAM_TASKS.md` tại thư mục gốc của repository, dùng �
 - Kết quả đo đồng thuận v0 và v1.
 - Bảng tổng hợp bất đồng.
 
-### Thành viên 4 – Guideline Owner
+### Thành viên 4 – NGUYỄN THÀNH TÀI (Guideline Owner)
+
+**Mã sinh viên** 2A202603038
 
 - [ ] Thống nhất 4–5 class với cả nhóm.
 - [ ] Xây dựng guideline v0.
@@ -88,7 +94,9 @@ Hãy tạo file `TEAM_TASKS.md` tại thư mục gốc của repository, dùng �
 - `edge_cases.csv`
 - `changelog.md`
 
-### Thành viên 5 – QC Reviewer
+### Thành viên 5 – NGUYỄN VĂN QUANG (QC Reviewer)
+
+**Mã sinh viên** 2A202603200
 
 - [ ] Xây dựng checklist kiểm tra chất lượng nhãn.
 - [ ] Kiểm tra bounding box, polygon và polyline.
@@ -113,13 +121,13 @@ Hãy tạo file `TEAM_TASKS.md` tại thư mục gốc của repository, dùng �
 
 Tạo bảng phân công như sau:
 
-| Thành viên   | Overlap clip | Clip riêng | Tổng frame |
-| ------------ | ------------ | ---------- | ---------: |
-| Thành viên 1 | c01, c02     | c03, c04   |         80 |
-| Thành viên 2 | c01, c02     | c05, c06   |         80 |
-| Thành viên 3 | c01, c02     | c07, c08   |         80 |
-| Thành viên 4 | Không        | c09        |         20 |
-| Thành viên 5 | Không        | c10        |         20 |
+| Thành viên       | Overlap clip | Clip riêng | Tổng frame |
+| ---------------- | ------------ | ---------- | ---------: |
+| Lê Việt Long     | c01, c02     | c03, c04   |         80 |
+| PHẠM TIẾN PHÁT   | c01, c02     | c05, c06   |         80 |
+| Phạm Hữu Hưng    | c01, c02     | c07, c08   |         80 |
+| NGUYỄN THÀNH TÀI | Không        | c09        |         20 |
+| NGUYỄN VĂN QUANG | Không        | c10        |         20 |
 
 Trong đó:
 
@@ -164,7 +172,6 @@ Quy định trạng thái:
 - Sử dụng Markdown chuẩn, có tiêu đề, bảng, checklist và mục lục.
 - Trình bày rõ ràng, dễ đọc trên VSCode và GitHub.
 - Mỗi thành viên phải biết mình cần làm gì, nhận đầu vào từ ai và bàn giao đầu ra cho ai.
-- Những thành viên chưa có tên thật thì giữ tên placeholder để cập nhật sau.
 - Nếu repository đã có README hoặc tài liệu hướng dẫn Lab Day 20, hãy đọc và đối chiếu trước khi tạo file.
 - Nếu phát hiện nội dung phân công chưa phù hợp với đề bài chính thức, hãy ghi chú rõ.
 - Chỉ tạo file `TEAM_TASKS.md`, không sửa hoặc xóa các file hiện có.
