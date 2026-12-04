@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>teamQ_c02_long_v0_visual</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+      <labels>
+        <label>
+          <name>lane</name>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <mutable>true</mutable>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <mutable>true</mutable>
+              <values>white
+yellow</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>off</default_value>
+              <mutable>true</mutable>
+              <values>red
+yellow
+green
+off</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <input_type>select</input_type>
+              <default_value>indication</default_value>
+              <mutable>false</mutable>
+              <values>prohibition
+warning
+mandatory
+indication</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="325" ytl="301" xbr="341" ybr="341">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="287" ytl="295" xbr="305" ybr="335">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="244" ytl="271" xbr="265" ybr="323">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="184" ytl="246" xbr="208" ybr="306">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="92" ytl="224" xbr="119" ybr="290">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0" ytl="194" xbr="25" ybr="269">
+      <attribute name="color">green</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_light" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="771" ytl="327" xbr="786" ybr="363">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="792" ytl="321" xbr="809" ybr="358">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="820" ytl="309" xbr="837" ybr="354">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="860" ytl="297" xbr="878" ybr="345">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="915" ytl="279" xbr="937" ybr="332">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="972" ytl="251" xbr="999" ybr="322">
+      <attribute name="color">green</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_sign" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="846" ytl="359" xbr="877" ybr="383">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="881" ytl="352" xbr="921" ybr="380">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="940" ytl="350" xbr="979" ybr="377">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="1020" ytl="331" xbr="1070" ybr="369">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="1166" ytl="293" xbr="1225" ybr="347">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="17" outside="0" occluded="0" keyframe="1" z_order="0" xtl="1222" ytl="280" xbr="1279" ybr="340">
+      <attribute name="group">indication</attribute>
+    </box>
+    <box frame="18" outside="1" occluded="0" keyframe="1" z_order="0" xtl="1222" ytl="280" xbr="1279" ybr="340">
+      <attribute name="group">indication</attribute>
+    </box>
+  </track>
+  <track id="3" label="lane" source="manual">
+    <polyline frame="6" outside="0" occluded="0" keyframe="1" z_order="0" points="451,697;469,674;486,656">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="396,705;416,675;442,634">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="501,576;512,556;529,537">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="12" outside="0" occluded="0" keyframe="1" z_order="0" points="461,628;474,607;494,579">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="14" outside="0" occluded="0" keyframe="1" z_order="0" points="390,715;407,690;436,665">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="16" outside="0" occluded="0" keyframe="1" z_order="0" points="478,581;493,558;509,537">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="17" outside="1" occluded="0" keyframe="1" z_order="0" points="478,581;493,558;509,537">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+  </track>
+  <track id="4" label="drivable" source="manual">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="0,650;85,625;132,573;239,452;315,487;374,524;423,513;476,488;511,503;670,507;711,498;777,536;852,582;920,605;1043,584;1150,566;1280,656;1280,720;0,720" />
+    <polygon frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="0,657;109,625;178,563;248,467;315,480;365,527;418,513;478,487;522,503;682,508;732,497;789,532;856,560;958,599;1054,581;1180,590;1280,678;1280,720;0,720" />
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="0,644;106,625;167,568;234,468;321,481;374,526;437,519;469,484;510,505;686,521;725,499;779,541;853,555;980,600;1071,593;1180,621;1280,652;1280,720;0,720" />
+    <polygon frame="12" outside="0" occluded="0" keyframe="1" z_order="0" points="0,673;115,622;217,575;264,507;325,490;390,517;450,512;483,484;520,517;685,522;734,516;768,547;880,567;977,592;1048,596;1183,627;1280,692;1280,720;0,720" />
+    <polygon frame="16" outside="0" occluded="0" keyframe="1" z_order="0" points="0,701;141,630;262,565;329,514;372,501;424,514;470,510;501,480;527,512;686,516;733,495;784,520;870,543;962,567;1067,580;1180,628;1280,703;1280,720;0,720" />
+    <polygon frame="19" outside="0" occluded="0" keyframe="1" z_order="0" points="0,720;139,688;270,622;352,561;400,511;441,510;478,506;507,485;531,506;701,510;731,489;793,501;894,549;993,607;1069,604;1185,645;1280,664;1280,720;0,720" />
+  </track>
+</annotations>

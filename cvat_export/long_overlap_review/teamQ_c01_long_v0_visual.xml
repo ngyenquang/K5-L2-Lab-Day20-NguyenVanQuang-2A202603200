@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>teamQ_c01_long_v0_visual</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+      <labels>
+        <label>
+          <name>lane</name>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <mutable>true</mutable>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <mutable>true</mutable>
+              <values>white
+yellow</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>off</default_value>
+              <mutable>true</mutable>
+              <values>red
+yellow
+green
+off</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <input_type>select</input_type>
+              <default_value>indication</default_value>
+              <mutable>false</mutable>
+              <values>prohibition
+warning
+mandatory
+indication</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="52" ytl="187" xbr="95" ybr="282">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="1" outside="0" occluded="0" keyframe="1" z_order="0" xtl="17" ytl="175" xbr="58" ybr="275">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="0" ytl="166" xbr="25" ybr="264">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="3" outside="1" occluded="0" keyframe="1" z_order="0" xtl="0" ytl="166" xbr="25" ybr="264">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_light" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="578" ytl="342" xbr="603" ybr="366">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="576" ytl="340" xbr="602" ybr="364">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="574" ytl="337" xbr="599" ybr="361">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="572" ytl="331" xbr="598" ybr="356">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="566" ytl="320" xbr="593" ybr="347">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="563" ytl="319" xbr="591" ybr="346">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_light" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="621" ytl="348" xbr="650" ybr="375">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="619" ytl="345" xbr="650" ybr="373">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="617" ytl="339" xbr="651" ybr="367">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="616" ytl="333" xbr="652" ybr="362">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="617" ytl="323" xbr="652" ybr="353">
+      <attribute name="color">green</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="618" ytl="319" xbr="656" ybr="350">
+      <attribute name="color">green</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_sign" source="manual">
+    <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="729" ytl="232" xbr="751" ybr="255">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="737" ytl="212" xbr="761" ybr="237">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="750" ytl="187" xbr="778" ybr="214">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="771" ytl="145" xbr="804" ybr="178">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="806" ytl="77" xbr="843" ybr="116">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="19" outside="0" occluded="0" keyframe="1" z_order="0" xtl="849" ytl="0" xbr="892" ybr="38">
+      <attribute name="group">prohibition</attribute>
+    </box>
+  </track>
+  <track id="4" label="crosswalk" source="manual">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="286,533;984,533;1280,617;117,611" />
+    <polygon frame="2" outside="0" occluded="0" keyframe="1" z_order="0" points="266,544;1012,542;1280,659;66,642" />
+    <polygon frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="230,555;1038,559;1280,705;4,684" />
+    <polygon frame="6" outside="0" occluded="0" keyframe="1" z_order="0" points="198,581;1090,584;1280,720;0,720" />
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="165,623;1127,630;1225,720;0,720" />
+    <polygon frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="140,666;1100,677;1186,720;0,720" />
+    <polygon frame="10" outside="1" occluded="0" keyframe="1" z_order="0" points="140,666;1100,677;1186,720;0,720" />
+  </track>
+  <track id="5" label="drivable" source="manual">
+    <polygon frame="0" outside="0" occluded="0" keyframe="1" z_order="0" points="0,535;151,511;359,466;411,559;490,523;548,506;619,518;702,518;758,494;884,492;948,522;1093,550;1280,589;1280,720;0,720" />
+    <polygon frame="4" outside="0" occluded="0" keyframe="1" z_order="0" points="0,543;165,512;365,470;426,522;516,510;572,507;610,510;706,512;769,486;902,487;970,518;1080,547;1280,593;1280,720;0,720" />
+    <polygon frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="0,516;148,501;372,472;536,478;579,467;614,474;636,501;715,503;774,482;914,476;1014,521;1121,543;1136,662;1280,720;0,720" />
+    <polygon frame="12" outside="0" occluded="0" keyframe="1" z_order="0" points="0,514;157,480;374,462;527,473;571,462;621,470;633,492;715,494;779,472;913,468;984,509;1082,547;1134,660;1280,720;0,720" />
+    <polygon frame="16" outside="0" occluded="0" keyframe="1" z_order="0" points="0,489;164,480;379,461;516,466;571,453;622,464;641,474;728,477;772,464;896,457;950,494;970,551;1090,656;1280,720;0,720" />
+    <polygon frame="19" outside="0" occluded="0" keyframe="1" z_order="0" points="0,471;147,472;360,462;517,454;574,450;621,450;642,463;713,465;768,441;873,461;906,476;922,528;1049,594;1280,695;1280,720;0,720" />
+  </track>
+</annotations>
