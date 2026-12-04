@@ -1,0 +1,314 @@
+{
+  "clips": {
+    "c03": {
+      "input": {
+        "source": "1ed895c55ac99382250cd826dbe7344b6449511236a6a2fde25dba8362d8b714",
+        "schema": "0e7defa12dea2112a415cb1f7153741176107eaf8ba8ce86457c9b6ec8aced1a",
+        "frames": [
+          "88b1c4ac05e554910b9fb40c9aad3f9b9c6a9d02786cce5820cff6822194673e",
+          "e3e9559a1041c525e8f86ab94726aebe479470d3db34245426ae4e0e5f9dac88",
+          "647dfef2100dbf4f8eace4ef75b8402416ef6c4c8d6e1d4cb901d6dc8f9a00dd",
+          "72aaccbe30958d7ca44af3ad8a3bb846952d7879ce67e2306bcb83c61c4374b3",
+          "0ca6c54182e755e7f22f2f67cf8a332b5558b41df7c8ac0ac81b34ff3d5a634e",
+          "0724f52a42825a444a349a434eff30a82c8ddbcfa31690ef8de4d35e98381ab3",
+          "088f739a6bbc1e663bb06b02a045c7b944467a82fd73368ef087ac984f317d44",
+          "19acd44cba7e4175621920a3e1607a9d5218d48a57d0e577eb4dadeacf013f82",
+          "2475bc45436fdfc075db3fb62704cfa703016ec3fb198b59483c3290a0d7c665",
+          "b222aa38dbd374e0f487b70393e6a7a370a572caa119c84d7b9106249450963d",
+          "139a1e82df251db8928e1464d4c1f85007aedc7f1f3bb9b2398d42ac11d20e46",
+          "c569150428b8ba5105b385544b5938fd1aaa29f32c69e320721164280c4e7631",
+          "19a67805bea5c3c26730bb87ee32209e58a0acfaa2afdada50505a9784701f01",
+          "e775eaa7e24db2816749209b0e15301a57eab457e065c757e229da6024b70a06",
+          "cafa5901d3cc55e821dfe4b9c1aaf68388d025a09f96599749929bce32ad0fa4",
+          "2317b4615cb60910612d731002ff0c0617f535ec28523d2517d75f4710b60a89",
+          "bf1d99990fff02469a2f49990e250220821622d3914fe5d822929a75c5f64841",
+          "6148ad2e2d650f7011382d6c8484b96fd3dd8e2d20a4e8f3a615b5170ee3b208",
+          "d1ae0c49d4fd0f8145bca9d92055cbcaf219ef8d46c1f6756611401e8ec89b7a",
+          "ced3eea56e64528843972c81f30717cf9f60fd4860a3edcde790818c6ad364d4"
+        ],
+        "code": [
+          "f7dcf62ed80edffe1411f460b3aefa6254b4ccbcb061da4a30146351d8d4aadf",
+          "aa46dcbdc133a10a5342a27045802e7638f64f729e288bb6530521f479d6d9b4",
+          "145075f6f2aaca57009f736ace61a0153b014fa3fa0eeedde178f86a9900352f"
+        ],
+        "device": "auto",
+        "weights": null,
+        "lane": true,
+        "crosswalk": true,
+        "opencv_available": true
+      },
+      "output_sha256": "c8575c58110ef8c3fc667919a136ea6938ebf823d555058fe4f34a0b1b6229cd",
+      "frames": 20,
+      "usage": "private_clip_prelabel",
+      "source": "prelabel\\teamQ_c03_prelabel.xml",
+      "source_qc": "WARNING",
+      "source_tracks": {
+        "lane": 0,
+        "drivable": 0,
+        "traffic_light": 5,
+        "traffic_sign": 6,
+        "crosswalk": 1
+      },
+      "tracks": {
+        "lane": 0,
+        "drivable": 0,
+        "traffic_light": 5,
+        "traffic_sign": 6,
+        "crosswalk": 1
+      },
+      "qc": "WARNING",
+      "needs_manual_if_present": [
+        "lane",
+        "drivable"
+      ],
+      "experiments": {
+        "lane": {
+          "candidates": 11,
+          "stable_tracks": 1,
+          "promoted": 0
+        },
+        "crosswalk": {
+          "candidates": 0,
+          "stable_tracks": 0,
+          "promoted": 0
+        }
+      },
+      "fallback": null
+    },
+    "c01": {
+      "input": {
+        "source": "4e86d34bf81d34422c889868d55ff236ff374cab2af85b3c3b247d36bf4f1068",
+        "schema": "0e7defa12dea2112a415cb1f7153741176107eaf8ba8ce86457c9b6ec8aced1a",
+        "frames": [
+          "4c0023fb95cdead4063cd883413380b552afa5ea2a761fb06fc1b5e8c796a083",
+          "e9b657c9230a48c46a06db98d1dc457f5ab3f79f458947eb1633e5baa9583bd3",
+          "8e075c830258427ab161c56e3b71bf15657448dac4425214094ca255b146a6d6",
+          "6f5910441189604c2c68b6a87a7cacd61fc943a60c953bb4840387813aa1824e",
+          "f2c67bc19e74ecdd192c880874b0e1e87a8adf2867b10315fd0f30a40e3a3b81",
+          "9d75f6314e903db91e4acfb50e769047ead5a8530f1b8b72a585bd316610833b",
+          "552e9980ea4b25e506a1084308931050db6873cca53be5f4e37519cf60cfd421",
+          "a1ac1eec418111ce3b376c8423bdbdbdc637b4a5beda499267eff3ecd8f4c43b",
+          "55c18b49eab5d72a7b81acbaf02735bbea50a829f60dd1c89cecba6e01afdffd",
+          "2df74ddcd5c3ef3a7923a2baaccd086861a94363b246d7ccd8945a9b2f940460",
+          "e0490179aee450f2b66b2d9da91a2a2ac4be7b98d94910b824a7219e628931bb",
+          "17a3113a5b501722b43e9347bdf818c77c53955d0d880e626ad1e7262da36dcb",
+          "8d19bf4adfdfb416b0334046d75536fcb946a40628a1bc0cf9d34fad1dae55fd",
+          "bef1f1bd8df11fcfa3fed133581c9b3f3e8bcee1d7ca144ee14b2e2b73aa9726",
+          "d8aa72103da1ec442c93e8f25843c378c74fd10a339dfa92941e68483d66f831",
+          "303e0663144102cf9881afd5bee75a451bb66d82776067ba38ec9748803f4e8f",
+          "9ec68a52baf151da8e2e06f175aeb50e3810db5d1329e5fd3c2dc33d71d93101",
+          "9b49696b0454f0cd7ac9a98107e1688d32ab158bd3900ef3bd33d9d39e28547c",
+          "45519198ee8174ac34f677c0a8a686feaf244f7714e3adfea4eb0940311eade8",
+          "c98d8aa486b738b65d332d844110f447ace437475684724f514079dcde989583"
+        ],
+        "code": [
+          "f7dcf62ed80edffe1411f460b3aefa6254b4ccbcb061da4a30146351d8d4aadf",
+          "aa46dcbdc133a10a5342a27045802e7638f64f729e288bb6530521f479d6d9b4",
+          "145075f6f2aaca57009f736ace61a0153b014fa3fa0eeedde178f86a9900352f"
+        ],
+        "device": "auto",
+        "weights": null,
+        "lane": true,
+        "crosswalk": true,
+        "opencv_available": true
+      },
+      "output_sha256": "1a8519e12b195f12ddf7ecd11ba04039d1950cf635e7c030297ce9ec72980893",
+      "frames": 20,
+      "usage": "experiment_only",
+      "source": "prelabel\\teamQ_c01_prelabel.xml",
+      "source_qc": "PASS",
+      "source_tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 5,
+        "traffic_sign": 4,
+        "crosswalk": 1
+      },
+      "tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 5,
+        "traffic_sign": 4,
+        "crosswalk": 1
+      },
+      "qc": "PASS",
+      "needs_manual_if_present": [],
+      "experiments": {
+        "lane": {
+          "candidates": 63,
+          "stable_tracks": 5,
+          "promoted": 0
+        },
+        "crosswalk": {
+          "candidates": 14,
+          "stable_tracks": 2,
+          "promoted": 0
+        }
+      },
+      "fallback": null
+    },
+    "c02": {
+      "input": {
+        "source": "49a3a4bb26649afb42cd1e5ff5b9ba34ffa42537752c2f770ed0566683a6a39a",
+        "schema": "0e7defa12dea2112a415cb1f7153741176107eaf8ba8ce86457c9b6ec8aced1a",
+        "frames": [
+          "fe1cc1339e1c58263b21cf114f16a43a5192afe519aed6aaf833158660d61b03",
+          "3de2daea192ace8e639dfd1c63d36b8e270b65e8aba2b8eb16765df733740c72",
+          "11faa1ec6532f35311d852c86833854e1a8e2153ffd6f01d4609e2c010f4ec3c",
+          "2bc402af112edb67a163f0c76959a221d1fde89221af181f5f7aa26c1bc3f4cd",
+          "9a69a65bbd4fc5dd1bbedd64401c0c6f77339b3dafa5bcc2421cb1fa628fba20",
+          "15ced4352315c4803eb2b649daa631bc2982a69f665d34405b667a3d31abf352",
+          "9319c57ab1b5490f6ffa2976f3412291f4bd2b4e04ea6593d0bfc04737301576",
+          "f5a8ab3a6b6805d16243745dbc16b60bace4fe4912494720bb322d66021a5236",
+          "30e8b1290a7a1f49223c55c0ff7d142dc79937c1f5741aca635c55f1ffe0e754",
+          "697481b3e369952aea7fda5fa7902a7b8e303e0561e5f5af9aa2175d9dd91c53",
+          "700b901939363caf0edef0573315f6d0657a1c08572ce83c8b7be1cbd8aaa3d2",
+          "931a2a68ab0799fe9d045002cdc879cc9a66d7528c0e75a589314cb7458ac422",
+          "07702c5cf7d3a35fe3e51649a655b0f255935203142f0c5c00159145a6a2f0ab",
+          "03ddc54b0f5a271748b665e1b1a9f87da63c2757d19ac5a7075c235cf532afd5",
+          "9e4b50c26035c6bdd62a0310a60cef6defd53102da9f251038380b36286465ae",
+          "2fab87033ab068f54bafc11408146d7d9953b7bcf62fe05f5ac614c8ad75eff3",
+          "5eec85b97b0ce9ea80cd1b4d82472ce75c5d1f40007eae6e6e42d9b99c429a74",
+          "f0ce2ae355128677b70ffffd41d1dc8bc8149e6d09ed8942f13b4722ac570759",
+          "61caf9e535eb9b841d06dc0d48f16846f4c4153d9ccb6adb2182d711653aa19e",
+          "071a79342fa6b38112c2ec315be81c97851de51ba20e165ee5cd5002c0bd2e6b"
+        ],
+        "code": [
+          "f7dcf62ed80edffe1411f460b3aefa6254b4ccbcb061da4a30146351d8d4aadf",
+          "aa46dcbdc133a10a5342a27045802e7638f64f729e288bb6530521f479d6d9b4",
+          "145075f6f2aaca57009f736ace61a0153b014fa3fa0eeedde178f86a9900352f"
+        ],
+        "device": "auto",
+        "weights": null,
+        "lane": true,
+        "crosswalk": true,
+        "opencv_available": true
+      },
+      "output_sha256": "b4f8833af2f1dedd147dd0a98d97f2c28cd60b727d6ce0ca1aeb197f80996aa7",
+      "frames": 20,
+      "usage": "experiment_only",
+      "source": "prelabel\\teamQ_c02_prelabel.xml",
+      "source_qc": "WARNING",
+      "source_tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 2,
+        "crosswalk": 0
+      },
+      "tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 2,
+        "crosswalk": 0
+      },
+      "qc": "WARNING",
+      "needs_manual_if_present": [
+        "crosswalk"
+      ],
+      "experiments": {
+        "lane": {
+          "candidates": 10,
+          "stable_tracks": 1,
+          "promoted": 0
+        },
+        "crosswalk": {
+          "candidates": 3,
+          "stable_tracks": 0,
+          "promoted": 0
+        }
+      },
+      "fallback": null
+    },
+    "c04": {
+      "input": {
+        "source": "c2e31e4854653aff48d1ba87a00c8dca1495bb834b2c30b91046bc22df8e93df",
+        "schema": "0e7defa12dea2112a415cb1f7153741176107eaf8ba8ce86457c9b6ec8aced1a",
+        "frames": [
+          "8cb12388acfa4f18a254a35c88cc56cf8c90c7332cdc1d3be326d43fc297650b",
+          "d86e30c0cba575c4a04cd940ea0c3d234f5ad420c00a4b0ce67e7155dc815204",
+          "2bb23372f4bf0d4464a6af70801ba005fdc27403a41a21331ccbb2f8702a1620",
+          "15ac4e2ce0743da6a2cf644ee4c3728bac16dccea2c5f25b1efbd49783a311d9",
+          "3df9a0f325dc93883bb5efe80e38fa5a0f67950cf93274e43e749cccf3f5194e",
+          "e499238feb4e9266d7cc361cac27b8b0ec258a6a555e15fb342cc177061d5a22",
+          "fa27666d3460384d8242a294ed40e31d4356d149c7dc6d98f5214d9529b39536",
+          "2cfbad4248a3b715e0b5cc0b6315fdb05ccdd021d808157f98643ad2ca87292d",
+          "06b5e6bf4b176eb96c4285f675d13b59251ca2f677c0f4b3fe1e76cba4a65b83",
+          "26d489ba56dd4df9e9c4f3ddb0d2452da02971e8474b5df28e2f57184eea6776",
+          "f096944cdfb13f65fef9c10070d0f4da7b6ee8ec2ca52ecb419b0765c72148c2",
+          "ad988f340b8b4f2a29233d7c1d9af81fce043a9b6d3457e7a87da9e170d7e312",
+          "f89a2d320c7752a561b94f2c6dc34607604620b4a19925b9fa7243ed1f006273",
+          "517fa299f7b6db85641e8682a758e0a39383c68eb8b832348f452f75cad7d0c7",
+          "d485717bd18222dafba33ec555e79cddc2ccf8d3f59c0de6db001f9daf09ea8d",
+          "422f4df4ee3d4feffccd0375b547e84a1b7ff069bf1dc8eeaaf4446831688ba9",
+          "51db2dcf48304327fc14d9d8ec28ba8f9cab511ee928dde3c92acc6e14c61d6e",
+          "020698e2dbeba3c4a847c7f312485869223ff099e55df3629571ca490fec1f76",
+          "ccd63b6fcb516cbb75aeaf14facaa8866fc89984c71aa054e1505bad2c1a2db5",
+          "c93ec1ae9ad86fdb8873c3d956fd28f8b21ff49e75c6245f9b3ae5b5b3118c21"
+        ],
+        "code": [
+          "f7dcf62ed80edffe1411f460b3aefa6254b4ccbcb061da4a30146351d8d4aadf",
+          "aa46dcbdc133a10a5342a27045802e7638f64f729e288bb6530521f479d6d9b4",
+          "145075f6f2aaca57009f736ace61a0153b014fa3fa0eeedde178f86a9900352f"
+        ],
+        "device": "auto",
+        "weights": null,
+        "lane": true,
+        "crosswalk": true,
+        "opencv_available": true
+      },
+      "output_sha256": "a219e9449aad6e81f1d58f4cb62c8d13c0a67f182e83c60993558ffb7bf66d7f",
+      "frames": 20,
+      "usage": "private_clip_prelabel",
+      "source": "prelabel\\teamQ_c04_prelabel.xml",
+      "source_qc": "WARNING",
+      "source_tracks": {
+        "lane": 2,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 3,
+        "crosswalk": 0
+      },
+      "tracks": {
+        "lane": 2,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 3,
+        "crosswalk": 0
+      },
+      "qc": "WARNING",
+      "needs_manual_if_present": [
+        "crosswalk"
+      ],
+      "experiments": {
+        "lane": {
+          "candidates": 111,
+          "stable_tracks": 12,
+          "promoted": 0
+        },
+        "crosswalk": {
+          "candidates": 15,
+          "stable_tracks": 1,
+          "promoted": 0
+        }
+      },
+      "fallback": null
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "executable": "D:\\AI20K\\K5-L2-Lab-Day20-NguyenVanQuang-2A202603200\\.venv\\Scripts\\python.exe",
+    "venv": true,
+    "modules": {
+      "PIL": true,
+      "numpy": true,
+      "cv2": true,
+      "torch": false,
+      "ultralytics": false,
+      "onnxruntime": false
+    },
+    "torch": null,
+    "cuda": false
+  }
+}

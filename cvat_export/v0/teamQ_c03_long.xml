@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>teamQ_c03_long</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+      <labels>
+        <label>
+          <name>lane</name>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <mutable>true</mutable>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <mutable>true</mutable>
+              <values>white
+yellow</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>off</default_value>
+              <mutable>true</mutable>
+              <values>red
+yellow
+green
+off</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <input_type>select</input_type>
+              <default_value>indication</default_value>
+              <mutable>false</mutable>
+              <values>prohibition
+warning
+mandatory
+indication</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="964.56" ytl="253.50" xbr="1003.46" ybr="392.43">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="1" keyframe="1" outside="0" occluded="0" z_order="0" xtl="973.55" ytl="302.36" xbr="1010.54" ybr="395.61">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="0" occluded="0" z_order="0" xtl="996.62" ytl="294.50" xbr="1036.56" ybr="391.76">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1003.82" ytl="292.89" xbr="1047.45" ybr="391.00">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="11" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1008.30" ytl="290.40" xbr="1050.97" ybr="389.77">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1009.06" ytl="229.73" xbr="1055.14" ybr="389.09">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="13" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1014.78" ytl="287.35" xbr="1056.69" ybr="388.21">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="15" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1019.61" ytl="285.09" xbr="1061.97" ybr="386.67">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1020.17" ytl="285.20" xbr="1062.75" ybr="386.51">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_sign" source="auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1060.00" ytl="258.00" xbr="1140.00" ybr="329.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1082.00" ytl="250.00" xbr="1166.00" ybr="321.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1107.00" ytl="239.00" xbr="1196.00" ybr="315.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="7" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1117.00" ytl="236.00" xbr="1206.00" ybr="314.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1121.00" ytl="234.00" xbr="1216.00" ybr="312.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="15" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1140.00" ytl="224.00" xbr="1237.00" ybr="304.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1141.00" ytl="224.00" xbr="1237.00" ybr="305.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+  </track>
+  <track id="3" label="traffic_sign" source="auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="31.00" ytl="447.00" xbr="46.00" ybr="465.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="0" occluded="0" z_order="0" xtl="20.00" ytl="447.00" xbr="40.00" ybr="467.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" z_order="0" xtl="17.00" ytl="448.00" xbr="37.00" ybr="466.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="11" keyframe="1" outside="0" occluded="0" z_order="0" xtl="13.00" ytl="450.00" xbr="30.00" ybr="469.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="10.00" ytl="450.00" xbr="30.00" ybr="469.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+  <track id="4" label="traffic_sign" source="auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="193.00" ytl="452.00" xbr="209.00" ybr="470.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="0" occluded="0" z_order="0" xtl="187.00" ytl="453.00" xbr="200.00" ybr="473.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" z_order="0" xtl="185.00" ytl="456.00" xbr="200.00" ybr="475.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="0" occluded="0" z_order="0" xtl="183.00" ytl="455.00" xbr="199.00" ybr="475.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="183.00" ytl="454.00" xbr="197.00" ybr="474.00">
+      <attribute name="group">prohibition</attribute>
+    </box>
+  </track>
+  <track id="6" label="traffic_light" source="auto">
+    <box frame="2" keyframe="1" outside="0" occluded="0" z_order="0" xtl="835.01" ytl="389.26" xbr="848.74" ybr="413.13">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" z_order="0" xtl="836.71" ytl="390.16" xbr="850.52" ybr="409.72">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="1" occluded="0" z_order="0" xtl="836.71" ytl="390.16" xbr="850.52" ybr="409.72">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="8" label="traffic_sign" source="auto">
+    <box frame="4" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1227.00" ytl="296.00" xbr="1266.00" ybr="315.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1239.00" ytl="298.00" xbr="1268.00" ybr="313.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1245.00" ytl="301.00" xbr="1271.00" ybr="314.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+    <box frame="9" keyframe="1" outside="1" occluded="0" z_order="0" xtl="1245.00" ytl="301.00" xbr="1271.00" ybr="314.00">
+      <attribute name="group">mandatory</attribute>
+    </box>
+  </track>
+  <track id="10" label="traffic_light" source="auto">
+    <box frame="18" keyframe="1" outside="0" occluded="0" z_order="0" xtl="858.47" ytl="396.82" xbr="872.94" ybr="423.45">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="858.59" ytl="396.09" xbr="872.42" ybr="422.77">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="11" label="crosswalk" source="auto">
+    <polygon frame="0" keyframe="1" outside="0" occluded="0" z_order="0" points="683.00,566.00;675.00,591.00;617.00,589.00;609.00,562.00;652.00,561.00" />
+    <polygon frame="1" keyframe="1" outside="0" occluded="0" z_order="0" points="687.00,567.00;679.00,593.00;617.00,592.00;610.00,571.00;611.00,564.00" />
+    <polygon frame="2" keyframe="1" outside="0" occluded="0" z_order="0" points="610.00,564.00;690.00,565.00;693.00,570.00;684.00,595.00;620.00,594.00" />
+    <polygon frame="3" keyframe="1" outside="0" occluded="0" z_order="0" points="699.00,568.00;687.00,597.00;620.00,596.00;611.00,566.00;658.00,564.00" />
+    <polygon frame="4" keyframe="1" outside="0" occluded="0" z_order="0" points="703.00,567.00;691.00,600.00;620.00,599.00;611.00,569.00" />
+    <polygon frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="705.00,570.00;692.00,603.00;620.00,601.00;613.00,576.00;615.00,569.00" />
+    <polygon frame="6" keyframe="1" outside="0" occluded="0" z_order="0" points="706.00,573.00;695.00,604.00;688.00,605.00;619.00,604.00;610.00,572.00" />
+    <polygon frame="7" keyframe="1" outside="0" occluded="0" z_order="0" points="709.00,572.00;695.00,605.00;619.00,604.00;611.00,576.00;641.00,571.00" />
+    <polygon frame="8" keyframe="1" outside="0" occluded="0" z_order="0" points="710.00,573.00;696.00,606.00;618.00,605.00;610.00,573.00;617.00,572.00" />
+    <polygon frame="9" keyframe="1" outside="0" occluded="0" z_order="0" points="710.00,573.00;696.00,606.00;618.00,606.00;610.00,581.00;611.00,573.00" />
+    <polygon frame="10" keyframe="1" outside="0" occluded="0" z_order="0" points="619.00,576.00;638.00,572.00;710.00,575.00;699.00,606.00;626.00,604.00" />
+    <polygon frame="11" keyframe="1" outside="0" occluded="0" z_order="0" points="623.00,574.00;711.00,576.00;699.00,607.00;627.00,606.00;620.00,603.00" />
+    <polygon frame="12" keyframe="1" outside="0" occluded="0" z_order="0" points="712.00,575.00;698.00,607.00;613.00,604.00;617.00,573.00" />
+    <polygon frame="13" keyframe="1" outside="0" occluded="0" z_order="0" points="714.00,576.00;702.00,607.00;616.00,605.00;614.00,601.00;617.00,574.00" />
+    <polygon frame="14" keyframe="1" outside="0" occluded="0" z_order="0" points="716.00,576.00;702.00,608.00;616.00,606.00;620.00,573.00" />
+    <polygon frame="15" keyframe="1" outside="0" occluded="0" z_order="0" points="617.00,607.00;617.00,574.00;718.00,576.00;705.00,608.00" />
+    <polygon frame="16" keyframe="1" outside="0" occluded="0" z_order="0" points="617.00,608.00;617.00,576.00;622.00,574.00;718.00,576.00;706.00,608.00" />
+    <polygon frame="17" keyframe="1" outside="0" occluded="0" z_order="0" points="718.00,576.00;705.00,609.00;617.00,608.00;617.00,576.00" />
+    <polygon frame="18" keyframe="1" outside="0" occluded="0" z_order="0" points="718.00,576.00;705.00,609.00;617.00,608.00;617.00,576.00" />
+    <polygon frame="19" keyframe="1" outside="0" occluded="0" z_order="0" points="617.00,608.00;617.00,575.00;718.00,576.00;705.00,609.00" />
+  </track>
+</annotations>

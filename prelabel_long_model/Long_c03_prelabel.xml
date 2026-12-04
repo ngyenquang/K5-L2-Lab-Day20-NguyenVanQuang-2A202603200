@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <name>Long_c03_prelabel</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter />
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+      <labels>
+        <label>
+          <name>lane</name>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>style</name>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <mutable>true</mutable>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <mutable>true</mutable>
+              <values>white
+yellow</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <input_type>select</input_type>
+              <default_value>off</default_value>
+              <mutable>true</mutable>
+              <values>red
+yellow
+green
+off</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <input_type>select</input_type>
+              <default_value>indication</default_value>
+              <mutable>false</mutable>
+              <values>prohibition
+warning
+mandatory
+indication</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <type>polygon</type>
+          <attributes />
+        </label>
+      </labels>
+    </task>
+  </meta>
+  <track id="0" label="traffic_light" source="auto">
+    <box frame="0" keyframe="1" outside="0" occluded="0" z_order="0" xtl="963.96" ytl="251.81" xbr="999.48" ybr="353.67">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="0" occluded="0" z_order="0" xtl="978.96" ytl="298.91" xbr="1018.21" ybr="392.09">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="3" keyframe="1" outside="0" occluded="0" z_order="0" xtl="985.83" ytl="295.49" xbr="1026.11" ybr="393.27">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" z_order="0" xtl="989.24" ytl="235.94" xbr="1027.92" ybr="336.14">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="0" occluded="0" z_order="0" xtl="995.65" ytl="293.53" xbr="1038.42" ybr="392.56">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="7" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1003.18" ytl="290.81" xbr="1046.49" ybr="393.06">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="9" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1006.03" ytl="290.45" xbr="1047.93" ybr="393.71">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1001.86" ytl="231.40" xbr="1049.57" ybr="392.19">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1008.82" ytl="228.43" xbr="1053.12" ybr="390.04">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="13" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1015.54" ytl="279.39" xbr="1056.00" ybr="388.05">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="14" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1012.72" ytl="227.47" xbr="1057.08" ybr="390.95">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="15" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1019.65" ytl="284.81" xbr="1060.78" ybr="390.49">
+      <attribute name="color">red</attribute>
+    </box>
+    <box frame="19" keyframe="1" outside="0" occluded="0" z_order="0" xtl="1019.89" ytl="281.62" xbr="1062.38" ybr="389.87">
+      <attribute name="color">red</attribute>
+    </box>
+  </track>
+  <track id="1" label="lane" source="auto">
+    <polyline frame="2" keyframe="1" outside="0" occluded="0" z_order="0" points="18.50,587.00;81.50,563.00;114.50,545.00;119.50,539.00;134.50,533.00">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" z_order="0" points="59.50,605.00;69.50,569.00;82.50,563.00;92.50,545.00;104.50,533.00">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="4" keyframe="1" outside="0" occluded="0" z_order="0" points="89.50,605.00;86.50,599.00;84.50,563.00;75.50,539.00;77.50,527.00">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" z_order="0" points="92.50,605.00;80.50,545.00;88.50,539.00">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="1" occluded="0" z_order="0" points="92.50,605.00;80.50,545.00;88.50,539.00">
+      <attribute name="style">dashed</attribute>
+      <attribute name="color">white</attribute>
+    </polyline>
+  </track>
+</annotations>

@@ -1,0 +1,121 @@
+{
+  "status": "WARNING",
+  "frames": 80,
+  "clips": {
+    "c01": {
+      "status": "PASS",
+      "issues": [],
+      "tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 5,
+        "traffic_sign": 4,
+        "crosswalk": 1
+      },
+      "frame_labels": {
+        "lane": 12,
+        "drivable": 20,
+        "traffic_light": 45,
+        "traffic_sign": 48,
+        "crosswalk": 9
+      }
+    },
+    "c02": {
+      "status": "WARNING",
+      "issues": [
+        {
+          "level": "WARNING",
+          "code": "SHORT_TRACK",
+          "message": "track 4 (traffic_light): only 2 visible frame(s)."
+        }
+      ],
+      "tracks": {
+        "lane": 1,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 2,
+        "crosswalk": 0
+      },
+      "frame_labels": {
+        "lane": 9,
+        "drivable": 20,
+        "traffic_light": 43,
+        "traffic_sign": 40,
+        "crosswalk": 0
+      }
+    },
+    "c03": {
+      "status": "WARNING",
+      "issues": [
+        {
+          "level": "WARNING",
+          "code": "BOX_JUMP",
+          "message": "track 5 (traffic_light): review abrupt motion or an ID switch."
+        },
+        {
+          "level": "WARNING",
+          "code": "SHORT_TRACK",
+          "message": "track 10 (traffic_light): only 2 visible frame(s)."
+        },
+        {
+          "level": "WARNING",
+          "code": "NESTED_BOX",
+          "message": "traffic_light tracks 0, 5: one box nearly contains the other at frames [12]."
+        }
+      ],
+      "tracks": {
+        "lane": 0,
+        "drivable": 0,
+        "traffic_light": 5,
+        "traffic_sign": 6,
+        "crosswalk": 1
+      },
+      "frame_labels": {
+        "lane": 0,
+        "drivable": 0,
+        "traffic_light": 47,
+        "traffic_sign": 78,
+        "crosswalk": 20
+      }
+    },
+    "c04": {
+      "status": "WARNING",
+      "issues": [
+        {
+          "level": "WARNING",
+          "code": "SHORT_TRACK",
+          "message": "track 3 (traffic_light): only 2 visible frame(s)."
+        },
+        {
+          "level": "WARNING",
+          "code": "SHORT_TRACK",
+          "message": "track 7 (drivable): only 2 visible frame(s)."
+        },
+        {
+          "level": "WARNING",
+          "code": "NESTED_BOX",
+          "message": "traffic_light tracks 2, 3: one box nearly contains the other at frames [8]."
+        },
+        {
+          "level": "WARNING",
+          "code": "NESTED_BOX",
+          "message": "traffic_light tracks 2, 6: one box nearly contains the other at frames [17]."
+        }
+      ],
+      "tracks": {
+        "lane": 2,
+        "drivable": 1,
+        "traffic_light": 4,
+        "traffic_sign": 3,
+        "crosswalk": 0
+      },
+      "frame_labels": {
+        "lane": 28,
+        "drivable": 2,
+        "traffic_light": 25,
+        "traffic_sign": 32,
+        "crosswalk": 0
+      }
+    }
+  }
+}
