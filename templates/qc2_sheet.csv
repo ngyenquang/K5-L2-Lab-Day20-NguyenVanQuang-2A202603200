@@ -1,3 +1,0 @@
-sample_id,clip,frame,track_id,label,qc_code,severity,status,note
-S-001,clip_02,f01,1,lane,OK,ok,closed,Đạt
-S-002,clip_02,f15,2,traffic_light,QCV-22,chính,closed,Màu đèn nhấp nháy ở f15
