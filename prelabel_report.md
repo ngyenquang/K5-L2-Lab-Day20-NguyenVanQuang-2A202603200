@@ -82,17 +82,24 @@ Kiểm tra bằng mắt trên `prelabel/teamQ_cXX_preview.jpg`:
 
 ## 3. Đánh giá vòng 2 trên CVAT: c03
 
-> **CHỜ REVIEW.**
-> - Pre-label vòng 2 đã import vào task `teamQ_c03_prelabel_v2` (task 92).
-> - Bản gốc export ngay sau import: `prelabel_eval/teamQ_c03_prelabel_v2_base.xml` (khớp 100% file pre-label).
-> - Review, sửa theo guideline v0, export → `prelabel_eval/teamQ_c03_prelabel_v2_fixed.xml`, rồi chạy:
->   `python code/prelabel_acceptance.py --pre prelabel_eval/teamQ_c03_prelabel_v2_base.xml --fixed prelabel_eval/teamQ_c03_prelabel_v2_fixed.xml`
->   (thêm `--labels traffic_light traffic_sign` để so trực tiếp với vòng 1).
+Đối chiếu bản gốc pre-label vòng 2 (`prelabel_eval/teamQ_c03_prelabel_v2_base.xml`) với bản đã review/chỉnh sửa (`cvat_export/v0/teamQ_c03_long.xml`) bằng `code/prelabel_acceptance.py`:
+
+- **Toàn bộ 5 lớp:**
 
 | Phạm vi | Track pre | Giữ | Sửa | Xoá | Bỏ sót |
-|---|---|---|---|---|---|
-| 10 track đầu | | | | | — |
-| Toàn clip c03 | | | | | |
+|---|---:|---:|---:|---:|---:|
+| 10 track đầu | 10 | 7 (70%) | 0 (0%) | 3 (30%) | — |
+| Toàn clip c03 | 12 | 8 (67%) | 0 (0%) | 4 (33%) | 0 |
+
+- **So trực tiếp với vòng 1 (`--labels traffic_light traffic_sign`):**
+
+| Phạm vi | Track pre | Giữ | Sửa | Xoá | Bỏ sót |
+|---|---:|---:|---:|---:|---:|
+| 10 track đầu (box) | 10 | 6 (60%) | 0 (0%) | 4 (40%) | — |
+| Toàn clip c03 (box) | 11 | 7 (64%) | 0 (0%) | 4 (36%) | 0 |
+
+- **ID switch của model trước khi sửa:** **0** (giảm từ 2 ở vòng 1 xuống 0).
+- **4 track bị xoá khi review:** `#1` (`traffic_light`, f0–2), `#5` (`traffic_light`, f1–19: đèn ngang/đếm ngược), `#7` (`traffic_sign`, f3–9), `#9` (`traffic_sign`, f14–19: mặt sau/ngoài phạm vi). Tỷ lệ giữ nguyên tăng từ **38% (vòng 1) → 67% (vòng 2)**, và sửa thuộc tính giảm từ **62% → 0%**.
 
 ## 4. Hạn chế còn lại (ứng viên `edge_cases.csv` / form Task 5)
 1. **Mặt sau biển trông như biển hiệu lệnh**: mặt sau sơn xanh/xám của biển tròn trên cột trái c03. Ở vòng 1 người review đã gán nhầm là biển (`mandatory`, `indication`). Guideline chưa nói gì về biển quay lưng; đề xuất: không gán.

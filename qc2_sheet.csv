@@ -1,0 +1,63 @@
+sample_id,clip_id,track_id,frame,label,annotator,status,error_code,severity,resolution,note
+QC2-01,c07,t0,f00,lane,hung,pass,,,,dashed white lane bam dung tim vach
+QC2-02,c07,t0,f05,lane,hung,pass,,,,dashed white lane on dinh
+QC2-03,c07,t0,f10,lane,hung,pass,,,,dashed white lane lien tuc
+QC2-04,c07,t0,f15,lane,hung,pass,,,,dashed white lane khong lech
+QC2-05,c07,t1,f00,lane,hung,pass,,,,dashed white lane 2 dung vi tri
+QC2-06,c07,t1,f06,lane,hung,pass,,,,dashed white lane 2 on dinh
+QC2-07,c07,t1,f12,lane,hung,pass,,,,dashed white lane 2 khop vach
+QC2-08,c07,t1,f19,lane,hung,pass,,,,dashed white lane 2 du frame
+QC2-09,c07,t2,f00,drivable,hung,pass,,,,polygon drivable om sat mep duong
+QC2-10,c07,t2,f07,drivable,hung,pass,,,,polygon drivable khong lem le
+QC2-11,c07,t2,f13,drivable,hung,pass,,,,polygon drivable dinh on dinh
+QC2-12,c07,t2,f19,drivable,hung,pass,,,,polygon drivable du den cuoi clip
+QC2-13,c08,t0,f08,traffic_sign,hung,pass,,,,warning sign box khit vien
+QC2-14,c08,t0,f14,traffic_sign,hung,pass,,,,warning sign on dinh
+QC2-15,c08,t0,f19,traffic_sign,hung,pass,,,,warning sign du frame
+QC2-16,c08,t1,f08,traffic_sign,hung,pass,,,,prohibition sign dung thuoc tinh
+QC2-17,c08,t1,f15,traffic_sign,hung,pass,,,,prohibition sign box khit
+QC2-18,c08,t1,f19,traffic_sign,hung,pass,,,,prohibition sign khong flicker
+QC2-19,c08,t2,f10,traffic_sign,hung,pass,,,,mandatory sign dung loai
+QC2-20,c08,t2,f15,traffic_sign,hung,pass,,,,mandatory sign on dinh
+QC2-21,c08,t2,f19,traffic_sign,hung,pass,,,,mandatory sign du frame
+QC2-22,c08,t3,f00,drivable,hung,fail,QC2-14,nhẹ,open,max_y=700 vuot gioi han capo y=665
+QC2-23,c08,t3,f04,drivable,hung,fail,QC2-14,nhẹ,open,max_y=700 vuot gioi han capo y=665
+QC2-24,c08,t3,f15,drivable,hung,pass,,,,drivable khop mep duong phan cuoi clip
+QC2-25,c09,t0,f00,drivable,tai,pass,,,,drivable polygon khoi tao 7 dinh
+QC2-26,c09,t0,f03,drivable,tai,fail,QCV-23,nhẹ,open,so dinh dao dong f00:7 -> f02:11 -> f03:10 -> f10:14 -> f15:9 (ban v1 van giong v0)
+QC2-27,c09,t0,f07,drivable,tai,pass,,,,drivable polygon giu dung vung chay xe
+QC2-28,c09,t0,f10,drivable,tai,pass,,,,drivable bao quat long duong
+QC2-29,c09,t0,f15,drivable,tai,pass,,,,drivable polygon khop mep duong
+QC2-30,c09,t0,f19,drivable,tai,pass,,,,drivable du den cuoi clip
+QC2-31,c01,t1,f00,traffic_light,hung,pass,,,,traffic_light box dung vi tri
+QC2-32,c01,t3,f05,crosswalk,hung,pass,,,,crosswalk polygon khit vach
+QC2-33,c01,t4,f10,drivable,hung,pass,,,,drivable polygon on dinh
+QC2-34,c01,t7,f06,traffic_light,hung,fail,QCV-24,chính,open,track rac 1 frame (outside=1 ngay tai f07)
+QC2-35,c01,t8,f12,traffic_sign,hung,pass,,,,prohibition sign dung thuoc tinh
+QC2-36,c01,t9,f15,lane,hung,pass,,,,lane dashed white ro net
+QC2-37,c02,t0,f05,traffic_light,hung,pass,,,,traffic_light green dung mau
+QC2-38,c02,t3,f10,traffic_sign,hung,pass,,,,indication sign box dat chuan
+QC2-39,c02,t5,f18,traffic_sign,hung,pass,,,,mandatory sign dung thuoc tinh
+QC2-40,c02,t6,f00,drivable,hung,fail,QC1-02,chính,open,clip c02 thieu hoan toan nhan lane du co vach ke duong
+QC2-41,c03,t0,f00,traffic_light,long,pass,,,,traffic_light red keyframe f00
+QC2-42,c03,t0,f12,traffic_light,long,pass,,,,traffic_light red keyframe f12
+QC2-43,c03,t2,f00,traffic_sign,long,pass,,,,prohibition sign keyframe f00
+QC2-44,c03,t2,f10,traffic_sign,long,pass,,,,prohibition sign keyframe f10
+QC2-45,c03,t3,f02,traffic_sign,long,pass,,,,mandatory sign keyframe f02
+QC2-46,c03,t4,f08,traffic_sign,long,pass,,,,prohibition sign keyframe f08
+QC2-47,c03,t6,f02,traffic_light,long,fail,QCV-24,nhẹ,open,track ngan chi co 2 keyframe (f02 va f04) nguon auto
+QC2-48,c03,t8,f06,traffic_sign,long,pass,,,,mandatory sign keyframe f06
+QC2-49,c03,t10,f18,traffic_light,long,fail,QCV-24,nhẹ,open,track ngan 2 frame (f18..f19) can kiem tra tren CVAT
+QC2-50,c03,t11,f00,crosswalk,long,pass,,,,crosswalk polygon f00
+QC2-51,c03,t11,f10,crosswalk,long,pass,,,,crosswalk polygon f10
+QC2-52,c03,t11,f19,crosswalk,long,pass,,,,crosswalk polygon f19
+QC2-53,c04,t0,f00,traffic_sign,long,pass,,,,indication sign keyframe f00
+QC2-54,c04,t0,f05,traffic_sign,long,pass,,,,indication sign keyframe f05
+QC2-55,c04,t1,f00,traffic_sign,long,pass,,,,indication sign keyframe f00
+QC2-56,c04,t1,f15,traffic_sign,long,pass,,,,indication sign keyframe f15
+QC2-57,c04,t2,f01,traffic_light,long,pass,,,,traffic_light green keyframe f01
+QC2-58,c04,t2,f10,traffic_light,long,pass,,,,traffic_light green keyframe f10
+QC2-59,c04,t2,f19,traffic_light,long,pass,,,,traffic_light green keyframe f19
+QC2-60,c04,t5,f18,traffic_light,long,pass,,,,traffic_light green keyframe f18
+QC2-61,c04,t9,f07,lane,long,pass,,,,lane solid white keyframe f07
+QC2-62,c04,t9,f16,lane,long,fail,QC1-02,chính,open,clip c04 thieu hoan toan lop drivable (0 track drivable)
