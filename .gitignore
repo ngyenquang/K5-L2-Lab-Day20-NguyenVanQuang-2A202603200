@@ -11,3 +11,8 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Dữ liệu ảnh có biển số/mặt người: chỉ để trên Drive của nhóm, không đưa lên repo public
+raw/
+frames/
+contact_sheet.jpg
