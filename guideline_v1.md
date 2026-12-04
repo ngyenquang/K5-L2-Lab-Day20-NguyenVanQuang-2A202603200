@@ -28,7 +28,7 @@
 - **Quy tắc vẽ cập nhật theo lớp:**
   - `lane` (`CR-03`): chỉ bám đúng tâm **vạch sơn thật** (≤ 5 px); **tuyệt đối không gán** mép vỉa hè, chân hàng rào hay mép nhựa đường ở các đoạn hẻm/nội khu không vạch (`c08–c10`) hoặc lề phải `c04`.
   - `drivable` (`CR-03`): vẽ **1 polygon liên thông duy nhất** cho mặt đường nhìn thấy trực tiếp ngay phía trước xe, cắt vòng theo chân bánh xe gần nhất; **không vẽ xuyên qua** khối xe máy dày đặc và **không vẽ** các mảnh mặt đường vụn quá nhỏ bị che kín giữa các xe ở xa (`c02`, `c03`).
-  - `traffic_light` (`CR-01`, `CR-02`): ôm sát cụm đèn hướng thẳng về xe mình (không ôm cột); **không tách** đồng hồ đếm ngược độc lập thành `traffic_light` riêng (nếu chung vỏ hộp đèn thì ôm gọn theo cụm đèn chính và gán màu theo đèn chính).
+  - `traffic_light` (`CR-01`, `CR-02`): ôm sát cụm đèn hướng thẳng về xe mình (không ôm cột); mỗi cụm đèn chỉ vẽ **1 box duy nhất** (không vẽ box nhỏ lồng bên trong gây `NESTED_BOX` như `c03` f12, `c04` f8/f17); **không tách** đồng hồ đếm ngược độc lập thành `traffic_light` riêng (nếu chung vỏ hộp đèn thì ôm gọn theo cụm đèn chính và gán màu theo đèn chính).
   - `traffic_sign` (`CR-01`, `CR-02`): ôm sát mặt trước biển; 2 biển gắn cùng 1 cột (`c03`) tách 2 box riêng; biển phụ nền trắng chữ đen dưới biển chính gán `group=supplementary`.
   - `crosswalk`: vẽ 1 polygon bao trọn cụm vạch sọc qua đường (không tách từng sọc lẻ).
 
