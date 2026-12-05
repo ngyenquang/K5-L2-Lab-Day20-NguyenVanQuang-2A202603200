@@ -1,0 +1,37 @@
+{
+  "frames": 20,
+  "yolo_weights": "yolo26n.pt",
+  "yolo_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "yolop_weights": "yolop-640-640.onnx",
+  "yolop_sha256": "cd66a3e0087a7258ae07768cc02cb742eed93865727ae4c9baf969b8fa190696",
+  "yolop_provider": "CPUExecutionProvider",
+  "clips": {
+    "c03": {
+      "frames": 20,
+      "usage": "private_clip",
+      "xml": "Long_c03_prelabel.xml",
+      "detector_device": "cuda:0",
+      "status": "PASS",
+      "issues": [],
+      "tracks": {
+        "lane": 1,
+        "drivable": 0,
+        "traffic_light": 1,
+        "traffic_sign": 0,
+        "crosswalk": 0
+      },
+      "frame_labels": {
+        "lane": 4,
+        "drivable": 0,
+        "traffic_light": 20,
+        "traffic_sign": 0,
+        "crosswalk": 0
+      }
+    }
+  },
+  "limitations": [
+    "COCO traffic_sign coverage is STOP candidates only.",
+    "Crosswalk requires manual review/annotation.",
+    "Overlap XMLs are AI experiments, separate from independent human IAA."
+  ]
+}

@@ -7,7 +7,9 @@
 **Tóm tắt.** Làm 2 vòng:
 - **Vòng 1** chỉ dùng YOLO (COCO) cho đèn và biển. Review trên CVAT (c03): 38% track giữ nguyên, 62% phải sửa, 0% xoá; bỏ sót cả biển Việt Nam và 3/5 lớp.
 - **Vòng 2** thêm YOLOP và Mask2Former để phủ **đủ 5 lớp**, và sửa từng lỗi tìm được ở vòng 1 (bảng mục 2.1).
-- **Đo vòng 2 trên bản Round 1** (c05, c06; mục 3): 12 track, giữ 0, sửa 9, xoá 3, bỏ sót 3 vạch. Không còn bỏ sót cả lớp. Phần sửa chủ yếu là chỉnh hình vạch/vùng lái và các vạch đặc thù (vạch đôi, vạch thoải).
+- **Đo vòng 2 trên bản Round 1** (mục 3):
+  - c03 (Long): 12 track, giữ 8 (67%), xoá 4, không bỏ sót; ID switch 0.
+  - c05, c06 (Phát): 12 track, giữ 0, sửa 9, xoá 3, bỏ sót 3 vạch. Không còn bỏ sót cả lớp. Phần sửa chủ yếu là chỉnh hình vạch/vùng lái và các vạch đặc thù (vạch đôi, vạch thoải).
 
 ## 1. Vòng 1: YOLO26m cho đèn và biển
 
@@ -81,7 +83,30 @@ Kiểm tra bằng mắt trên `prelabel/teamQ_cXX_preview.jpg`:
 - **c03:** đèn đỏ `red` suốt clip (kể cả lúc LED tối f12–14); biển cấm rẽ phải `prohibition`; 2 mặt sau biển trên cột trái không bị gán.
 - **c08:** biển cấm đi ngược chiều `prohibition` và biển cảnh báo tam giác `warning`.
 
-## 3. Đánh giá trên bản Round 1 đã sửa (c05, c06 với vòng 2; c01, c02 với vòng 1)
+## 3. Đánh giá trên bản Round 1 đã sửa
+
+### 3.1 c03 (Long, vòng 2)
+
+Đối chiếu bản gốc pre-label vòng 2 (`prelabel_eval/teamQ_c03_prelabel_v2_base.xml`) với bản đã review/chỉnh sửa (`cvat_export/v0/teamQ_c03_long.xml`) bằng `code/prelabel_acceptance.py`:
+
+- **Toàn bộ 5 lớp:**
+
+| Phạm vi | Track pre | Giữ | Sửa | Xoá | Bỏ sót |
+|---|---:|---:|---:|---:|---:|
+| 10 track đầu | 10 | 7 (70%) | 0 (0%) | 3 (30%) | — |
+| Toàn clip c03 | 12 | 8 (67%) | 0 (0%) | 4 (33%) | 0 |
+
+- **So trực tiếp với vòng 1 (`--labels traffic_light traffic_sign`):**
+
+| Phạm vi | Track pre | Giữ | Sửa | Xoá | Bỏ sót |
+|---|---:|---:|---:|---:|---:|
+| 10 track đầu (box) | 10 | 6 (60%) | 0 (0%) | 4 (40%) | — |
+| Toàn clip c03 (box) | 11 | 7 (64%) | 0 (0%) | 4 (36%) | 0 |
+
+- **ID switch của model trước khi sửa:** **0** (giảm từ 2 ở vòng 1 xuống 0).
+- **4 track bị xoá khi review:** `#1` (`traffic_light`, f0–2), `#5` (`traffic_light`, f1–19: đèn ngang/đếm ngược), `#7` (`traffic_sign`, f3–9), `#9` (`traffic_sign`, f14–19: mặt sau/ngoài phạm vi). Tỷ lệ giữ nguyên tăng từ **38% (vòng 1) → 67% (vòng 2)**, và sửa thuộc tính giảm từ **62% → 0%**.
+
+### 3.2 c05, c06 (vòng 2) và c01, c02 (vòng 1): bản Round 1 của Phát
 
 So pre-label với bản Round 1 của Phát (`cvat_export/v0/teamQ_cXX_phat.xml`) bằng `prelabel_acceptance.py`.
 - Pre-label c05, c06 là file export ngay sau khi import vòng 2 (`prelabel_eval/teamQ_c0{5,6}_phat_base.xml`).
@@ -99,12 +124,13 @@ So pre-label với bản Round 1 của Phát (`cvat_export/v0/teamQ_cXX_phat.xml
 - **Vòng 2 không còn bỏ sót cả lớp.**
   - c06: đủ 3 vạch và `drivable`, không thêm không xoá track nào. Chỉ phải chỉnh hình: vạch lệch tối đa 4,9–10,2 px so với tâm vạch sơn (ngưỡng "giữ" là 3 px); vạch đứt lúc dài lúc cụt.
   - Giữ = 0% vì ngưỡng giữ chặt (polygon IoU ≥ 0,9, polyline lệch ≤ 3 px), không phải vì pre-label sai lớp.
-- **c05 cho thấy giới hạn trên cảnh Việt Nam:** 3/8 track phải xoá, bỏ sót 3/5 vạch (3 chỗ model bỏ sót, mục 3.1).
+- **c05 cho thấy giới hạn trên cảnh Việt Nam:** 3/8 track phải xoá, bỏ sót 3/5 vạch (3 chỗ model bỏ sót, mục 3.3).
 - **Vòng 1 trên overlap:** chỉ có đèn, nên thiếu hẳn 4 lớp.
   - c02: 7/9 track đèn phải xoá: đầu đèn quay ngang trên giá, box 1 frame, bảng đếm ngược bị tách thành "đèn" riêng.
   - c01: 8/9 track phải sửa vì box đèn bị đứt ID, bắt muộn (từ f6–f7 thay vì f0) và không gồm bảng đếm ngược.
+- **Khác biệt giữa c03 và c05/c06:** c03 gần như chỉ có box (5 đèn, 6 biển, 1 `crosswalk`), còn c05, c06 chủ yếu là `lane` và `drivable`. Với `lane`, "giữ" đòi hỏi lệch ≤ 3 px ở mọi frame, khó đạt khi người gán bám lại tâm vạch sơn. Vì vậy tỷ lệ giữ của 2 nhóm clip không so trực tiếp được.
 
-### 3.1 Ba chỗ model bỏ sót trên cảnh Việt Nam (đưa vào edge-case log)
+### 3.3 Ba chỗ model bỏ sót trên cảnh Việt Nam (đưa vào edge-case log)
 1. **Vạch đôi liền + đứt sát nhau** (c05): YOLOP coi cặp vạch là 1 vạch liền nên mất vạch đứt bên cạnh. Ở đường Việt Nam, vạch đôi báo "được/không được lấn làn" theo từng phía.
 2. **Vạch gần nằm ngang ở nhánh phải** (c05): vạch đứt chia làn và vạch mép sát dải phân cách, chạy thoải, bị xe che từng đoạn. Bước lọc "sáng hơn mặt đường ở cả 2 bên" dò theo hàng nên bỏ qua vạch thoải.
 3. **Biển, bảng trên cột ở cảnh Việt Nam bị nhầm hoặc sót:**
@@ -114,8 +140,6 @@ So pre-label với bản Round 1 của Phát (`cvat_export/v0/teamQ_cXX_phat.xml
    - bảng thông tin trên cột sơn đỏ-trắng (c02) bị bỏ sót.
 
 Thêm một lỗi dương tính giả: **bóng hàng rào thành "vạch đứt"** (c05, 2 track). Nắng xiên chiếu qua hàng rào lưới tạo dải sáng-tối đều như vạch đứt.
-
-Task `teamQ_c03_prelabel_v2` (task 92) không dùng để đánh giá nữa: số liệu vòng 2 lấy từ 2 clip riêng của Phát, đã soát đủ 20 frame khi gán Round 1. c03 là clip riêng của Long.
 
 ## 4. Hạn chế còn lại (ứng viên `edge_cases.csv` / form Task 5)
 1. **Mặt sau biển trông như biển hiệu lệnh**: mặt sau sơn xanh/xám của biển tròn trên cột trái c03. Ở vòng 1 người review đã gán nhầm là biển (`mandatory`, `indication`). Guideline chưa nói gì về biển quay lưng; đề xuất: không gán.
