@@ -20,8 +20,8 @@ QC2-18,c08,t1,f19,traffic_sign,hung,pass,,,,prohibition sign khong flicker
 QC2-19,c08,t2,f10,traffic_sign,hung,pass,,,,mandatory sign dung loai
 QC2-20,c08,t2,f15,traffic_sign,hung,pass,,,,mandatory sign on dinh
 QC2-21,c08,t2,f19,traffic_sign,hung,pass,,,,mandatory sign du frame
-QC2-22,c08,t3,f00,drivable,hung,fail,QC2-14,nhẹ,open,max_y=700 vuot gioi han capo y=665
-QC2-23,c08,t3,f04,drivable,hung,fail,QC2-14,nhẹ,open,max_y=700 vuot gioi han capo y=665
+QC2-22,c08,t3,f00,drivable,hung,fail,QC2-14,nhẹ,fixed,da kep y<=665 trong cvat_export/v1/teamQ_c08.xml
+QC2-23,c08,t3,f04,drivable,hung,fail,QC2-14,nhẹ,fixed,da kep y<=665 trong cvat_export/v1/teamQ_c08.xml
 QC2-24,c08,t3,f15,drivable,hung,pass,,,,drivable khop mep duong phan cuoi clip
 QC2-25,c09,t0,f00,drivable,tai,pass,,,,drivable polygon khoi tao 7 dinh
 QC2-26,c09,t0,f03,drivable,tai,fail,QCV-23,nhẹ,open,so dinh dao dong f00:7 -> f02:11 -> f03:10 -> f10:14 -> f15:9 (ban v1 van giong v0)
@@ -32,13 +32,13 @@ QC2-30,c09,t0,f19,drivable,tai,pass,,,,drivable du den cuoi clip
 QC2-31,c01,t1,f00,traffic_light,hung,pass,,,,traffic_light box dung vi tri
 QC2-32,c01,t3,f05,crosswalk,hung,pass,,,,crosswalk polygon khit vach
 QC2-33,c01,t4,f10,drivable,hung,pass,,,,drivable polygon on dinh
-QC2-34,c01,t7,f06,traffic_light,hung,fail,QCV-24,chính,open,track rac 1 frame (outside=1 ngay tai f07)
+QC2-34,c01,t7,f06,traffic_light,hung,fail,QCV-24,chính,fixed,da xoa track rac t7 trong v1/teamQ_c01_hung.xml va team_gold
 QC2-35,c01,t8,f12,traffic_sign,hung,pass,,,,prohibition sign dung thuoc tinh
 QC2-36,c01,t9,f15,lane,hung,pass,,,,lane dashed white ro net
 QC2-37,c02,t0,f05,traffic_light,hung,pass,,,,traffic_light green dung mau
 QC2-38,c02,t3,f10,traffic_sign,hung,pass,,,,indication sign box dat chuan
 QC2-39,c02,t5,f18,traffic_sign,hung,pass,,,,mandatory sign dung thuoc tinh
-QC2-40,c02,t6,f00,drivable,hung,fail,QC1-02,chính,open,clip c02 thieu hoan toan nhan lane du co vach ke duong
+QC2-40,c02,t6,f00,drivable,hung,fail,QC1-02,chính,fixed,da bo sung lane trong v1/teamQ_c02_phat.xml va teamQ_c02_gold.xml
 QC2-41,c03,t0,f00,traffic_light,long,pass,,,,traffic_light red keyframe f00
 QC2-42,c03,t0,f12,traffic_light,long,pass,,,,traffic_light red keyframe f12
 QC2-43,c03,t2,f00,traffic_sign,long,pass,,,,prohibition sign keyframe f00
@@ -61,3 +61,19 @@ QC2-59,c04,t2,f19,traffic_light,long,pass,,,,traffic_light green keyframe f19
 QC2-60,c04,t5,f18,traffic_light,long,pass,,,,traffic_light green keyframe f18
 QC2-61,c04,t9,f07,lane,long,pass,,,,lane solid white keyframe f07
 QC2-62,c04,t9,f16,lane,long,fail,QC1-02,chính,open,clip c04 thieu hoan toan lop drivable (0 track drivable)
+QC2-63,c05,t0,f00,drivable,phat,pass,,,,drivable polygon om mat duong c05 f00
+QC2-64,c05,t0,f10,drivable,phat,pass,,,,drivable polygon on dinh c05 f10
+QC2-65,c05,t0,f19,drivable,phat,pass,,,,drivable polygon du frame c05 f19
+QC2-66,c05,t1,f00,lane,phat,pass,,,,lane solid white ben trai dung vi tri
+QC2-67,c05,t2,f05,lane,phat,pass,,,,lane solid white giua dung vi tri
+QC2-68,c05,t3,f10,lane,phat,pass,,,,lane dashed white bam dung tim vach
+QC2-69,c05,t4,f15,lane,phat,pass,,,,lane dashed white lien tuc khong dut
+QC2-70,c05,t5,f19,lane,phat,pass,,,,lane solid white mep phai chuan
+QC2-71,c05,t6,f00,traffic_sign,phat,pass,,,,warning sign box khit vien f00
+QC2-72,c05,t6,f19,traffic_sign,phat,pass,,,,warning sign box on dinh den f19
+QC2-73,c06,t0,f00,drivable,phat,pass,,,,drivable polygon c06 cat sach tren y=530 f00
+QC2-74,c06,t0,f10,drivable,phat,pass,,,,drivable polygon c06 tuan thu gioi han capo f10
+QC2-75,c06,t0,f19,drivable,phat,pass,,,,drivable polygon c06 du frame den f19
+QC2-76,c06,t1,f00,lane,phat,pass,,,,lane solid white c06 dung vi tri f00
+QC2-77,c06,t2,f10,lane,phat,pass,,,,lane dashed white c06 giu dung tim vach f10
+QC2-78,c06,t3,f19,lane,phat,pass,,,,lane solid white c06 mep phai chuan f19

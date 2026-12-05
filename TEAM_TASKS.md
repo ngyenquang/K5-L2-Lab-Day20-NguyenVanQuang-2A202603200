@@ -35,7 +35,7 @@
 - [x] Lựa chọn model (`YOLO26m`, `YOLOP`, `Mask2Former`) và chuẩn bị pipeline inference (`code/prelabel.py`, `road_seg.py`, `m2f_seg.py`, `attr_guess.py`).
 - [x] Chạy pre-label 2 vòng trên toàn bộ 10 clip (`prelabel/teamQ_c01..c10_prelabel.xml`).
 - [x] Đánh giá accept/edit/delete/missed bằng `code/prelabel_acceptance.py` và lập `prelabel_report.md`.
-- [ ] Xuất XML CVAT cho clip được phân công (`c05`, `c06` và bản overlap `c01`, `c02`).
+- [x] Xuất XML CVAT Round 1 (`v0`: `c01`, `c02`, `c05`, `c06`) và Round 2 (`v1`: `c01`, `c02`).
 
 **Đầu ra:** `prelabel/`, `code/prelabel*.py`, `prelabel_report.md`, XML `c01`, `c02`, `c05`, `c06`.
 
@@ -51,19 +51,19 @@
 - [x] Thống nhất 5 class (`labels.json`) và xây dựng `guideline_v0.md` / `guideline_v0.pdf`.
 - [x] Quy định thuộc tính, occlusion, tracking (`QCV-21..24`) và vùng Do-Not-Label.
 - [x] Tổng hợp 6 edge case (`edge_cases.csv`) và soạn 3 đề xuất `CR-01..CR-03` (`change_requests_draft.md`).
-- [x] Dự thảo `guideline_v1.md` / `guideline_v1.pdf` và `changelog.md`.
-- [ ] Gửi form và điền mã Google Form Coach duyệt `CR-01..CR-03` vào `changelog.md` & `edge_cases.csv`.
+- [x] Dự thảo và hoàn thiện `guideline_v1.md` / `guideline_v1.pdf` và `changelog.md`.
+- [x] Chốt `CR-01..CR-03` trong `changelog.md` và `edge_cases.csv`.
 - [x] Gán nhãn clip riêng `c09` (`cvat_export/v0/teamQ_c09_tai.xml`, `v1/teamQ_c09_tai.xml`).
 
 **Đầu ra:** `guideline_v0.pdf`, `guideline_v1.pdf`, `edge_cases.csv`, `changelog.md`, XML `c09`.
 
 ### Thành viên 5 – Nguyễn Văn Quang (`2A202603200`) — QC Reviewer + Annotator
 - [x] Xây dựng checklist QC (`qc_checklist.md`) và script kiểm tra track/QC2 (`code/check_tracks.py`).
-- [x] Kiểm tra ≥ 60 nhãn theo Phiếu QC 2 (`qc2_sheet.csv` — 62 mẫu từ 7 clip, loại trừ `c10`).
+- [x] Kiểm tra ≥ 60 nhãn theo Phiếu QC 2 (`qc2_sheet.csv` — 78 mẫu từ 9 clip `c01..c09`, loại trừ `c10`).
 - [x] Tổng hợp tỷ lệ lỗi và lập memo quyết định `decision.md`.
 - [x] Gán nhãn clip riêng `c10` (`cvat_export/v0/teamQ_c10_quang.xml`).
-- [x] Tạo bản nháp `team-gold` cho `c01`, `c02` (`cvat_export/team_gold/`) chờ chốt cuối cùng.
-- [ ] Chốt `decision.md` bản cuối và tạo slide trình bày `present.pdf` (làm bước cuối).
+- [x] Chốt `team-gold` cho `c01`, `c02` (`cvat_export/team_gold/`).
+- [x] Tạo slide trình bày `present.pdf` (5 slide) và cập nhật `decision.md` Đợt 3.
 
 **Đầu ra:** `qc_checklist.md`, `code/check_tracks.py`, `qc2_sheet.csv`, `decision.md`, `cvat_export/team_gold/`, `present.pdf`.
 
@@ -107,12 +107,12 @@ flowchart LR
 | `T01` | Thu thập & chuẩn hóa 10 clip | Lê Việt Long | — | IN PROGRESS | `sources.csv`, `code/*` | Thiếu 9 `recorded_date` & `contact_sheet.jpg` |
 | `T02` | Guideline v0 & `labels.json` | Nguyễn Thành Tài | `T01` | DONE | `guideline_v0.pdf`, `labels.json` | Đủ 5/5 thành viên xác nhận |
 | `T03` | AI Pre-label v1 & v2 (10 clip) | Phạm Tiến Phát | `T02` | DONE | `prelabel/`, `prelabel_report.md` | Đã điền bảng eval v2 `c03` |
-| `T04` | Annotation Round 1 (`c01–c10`) | Cả nhóm | `T03` | IN PROGRESS | `cvat_export/v0/*.xml` | Đã có 8/10 clip; thiếu `c05, c06` (Phát) |
-| `T05` | Đo IAA v0 | Phạm Hữu Hưng | `T04` | IN PROGRESS | `iaa_report.md` | Đã có cặp `hung vs long`; chờ `phat` |
-| `T06` | Edge Cases & CR Forms (`CR-01..03`) | Nguyễn Thành Tài | `T05` | REVIEW | `edge_cases.csv`, `changelog.md` | Chờ mã Google Form Coach duyệt |
-| `T07` | Guideline v1 | Nguyễn Thành Tài | `T06` | REVIEW | `guideline_v1.pdf` | Đã dự thảo đủ, chờ duyệt CR |
-| `T08` | Annotation Round 2 (`v1`) | Cả nhóm | `T07` | IN PROGRESS | `cvat_export/v1/*.xml` | Đã có `c01`, `c08`, `c09` |
-| `T09` | Đo IAA v1 & so sánh `v0 → v1` | Phạm Hữu Hưng | `T08` | BLOCKED | `iaa_report.md` | Chờ đủ 6 file overlap `v1` |
-| `T10` | QC2 (≥ 60 nhãn) & `team-gold` | Nguyễn Văn Quang | `T04`, `T08` | IN PROGRESS | `qc2_sheet.csv`, `team_gold/` | Đã kiểm 62 mẫu & tạo nháp `team-gold` |
-| `T11` | Chốt `decision.md` | Nguyễn Văn Quang | `T09`, `T10` | IN PROGRESS | `decision.md` | Đợt 2: `Hold` (8 mục open) |
-| `T12` | Slide trình bày `present.pdf` | Nguyễn Văn Quang | `T11` | TODO | `present.pdf` | Thực hiện bước cuối |
+| `T04` | Annotation Round 1 (`c01–c10`) | Cả nhóm | `T03` | DONE | `cvat_export/v0/*.xml` | Đã đủ 10/10 clip (`c01..c10`) |
+| `T05` | Đo IAA v0 | Phạm Hữu Hưng | `T04` | DONE | `iaa_report.md` | Đã chạy đủ 6 cặp `v0` |
+| `T06` | Edge Cases & CR Forms (`CR-01..03`) | Nguyễn Thành Tài | `T05` | DONE | `edge_cases.csv`, `changelog.md` | Đã chốt `CR-01..CR-03` |
+| `T07` | Guideline v1 | Nguyễn Thành Tài | `T06` | DONE | `guideline_v1.pdf` | Đã phát hành bản `v1` |
+| `T08` | Annotation Round 2 (`v1`) | Cả nhóm | `T07` | IN PROGRESS | `cvat_export/v1/*.xml` | Đã có `c01` (Hưng, Phát), `c02` (Phát), `c08`, `c09` |
+| `T09` | Đo IAA v1 & so sánh `v0 → v1` | Phạm Hữu Hưng | `T08` | IN PROGRESS | `iaa_report.md` | Đã chạy `c01` (`F1: 0.678 → 0.688`); chờ `c02` Hưng |
+| `T10` | QC2 (≥ 60 nhãn) & `team-gold` | Nguyễn Văn Quang | `T04`, `T08` | DONE | `qc2_sheet.csv`, `team_gold/` | Đã kiểm 78 mẫu & chốt `team-gold` `c01, c02` |
+| `T11` | Chốt `decision.md` | Nguyễn Văn Quang | `T09`, `T10` | DONE | `decision.md` | Đợt 3: `Hold` (còn 4 mục `open` nhỏ) |
+| `T12` | Slide trình bày `present.pdf` | Nguyễn Văn Quang | `T11` | DONE | `present.pdf` | Đã xuất 5 slide báo cáo |
