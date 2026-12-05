@@ -1,6 +1,8 @@
-"""drivable từ mặt nạ Mask2Former (Mapillary Vistas, cache của code/prelabel.py --m2f), phủ cả phần đường dưới xe.
+"""drivable từ mặt nạ Mask2Former (Mapillary Vistas, cache của code/prelabel.py --m2f).
 
-Cách hiểu EC-02 của Phát: "bao toàn bộ mặt đường" -> polygon theo mép đường, không khoét quanh từng xe.
+Round 2 (guideline v1, CR-03): visible_profiles ở cuối file, chỉ mặt đường nhìn thấy trực tiếp, cắt theo chân xe.
+Round 1 (guideline v0), các hàm dưới đây: phủ cả phần đường dưới xe.
+Cách hiểu EC-02 của Phát ở v0: "bao toàn bộ mặt đường" -> polygon theo mép đường, không khoét quanh từng xe.
 1. profile: mỗi cột ảnh đi từ đáy lên qua các pixel mặt đường; gặp xe/người thì đi xuyên nếu phía trên còn đường,
    không thì đánh dấu cột "bị che" (biên xa nằm sau xe, không nhìn thấy).
 2. profiles: cột bị che lấy biên đã ước lượng ở frame trước (frame đầu: nội suy từ cột không bị che);
@@ -95,3 +97,56 @@ def smooth_profiles(P):
         A = np.array([a for a, _ in nb]); w = np.array([w for _, w in nb], float)
         S[f] = np.nansum(A * w[:, None], 0) / np.sum(~np.isnan(A) * w[:, None], 0)
     return S
+
+
+# ---------------- guideline v1 (CR-03): chỉ mặt đường nhìn thấy trực tiếp ----------------
+# "1 polygon liên thông cho mặt đường thấy trực tiếp phía trước xe, cắt vòng theo chân bánh xe gần nhất,
+#  không vẽ xuyên qua khối xe máy, không vẽ mảnh đường vụn bị che giữa các xe ở xa."
+def profile_visible(clip, f, y_bottom=719, gap=16):
+    """-> (top(x): y cao nhất của mặt đường đi lên liên tục từ đáy, dừng ở vật che đầu tiên;
+         blocked(x): True nếu cột dừng vì xe/người). Khe không phải đường <= gap px ngay dưới xe (bóng, khe
+         gầm) tính là chân xe -> dừng ở đó."""
+    s = seg(clip, f); H, W = s.shape
+    road = np.isin(s, ROAD); occ = np.isin(s, OCC)
+    road = cv2.morphologyEx(road.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)).astype(bool) & ~occ
+    top = np.full(W, np.nan); blocked = np.zeros(W, bool)
+    for x in range(W):
+        y = y_bottom
+        if occ[y, x]: top[x] = y_bottom; blocked[x] = True; continue
+        if not road[y, x]:
+            ys = np.where(road[y_bottom - 40:y_bottom + 1, x])[0]
+            if len(ys) == 0: continue
+            y = y_bottom - 40 + ys[-1]
+        while y > 0 and road[y - 1, x]: y -= 1
+        if y > 0 and occ[max(0, y - 1 - gap):y, x].any(): blocked[x] = True
+        top[x] = y
+    side = np.isin(s, SIDE)                      # không vượt qua vỉa hè / bó vỉa phía trên trong cùng cột
+    for x in range(W):
+        if np.isnan(top[x]): continue
+        ys = np.where(side[int(top[x]):, x])[0]
+        if len(ys): top[x] = top[x] + ys[-1] + 1
+    return top, blocked
+
+
+def visible_profiles(clip, frames=range(20), min_gap=41):
+    """Biên mặt đường thấy trực tiếp cho cả clip.
+    1. Mỗi frame: profile_visible; khe hẹp < min_gap px giữa các xe (đường lọt qua khe tới phía xa) bị lấp:
+       grey closing theo chiều ngang trên y (bỏ 'gai' lên trên hẹp).
+    2. Theo thời gian: trung bình 1-2-1 (QCV-23), nhưng ở cột đang bị xe che thì không được cao hơn chân xe
+       của chính frame đó (không vẽ đè lên xe)."""
+    from scipy.ndimage import grey_closing
+    frames = list(frames); raw = {}
+    for f in frames:
+        top, bl = profile_visible(clip, f)
+        ok = ~np.isnan(top); t = np.where(ok, top, 719.0)
+        t = grey_closing(t, size=min_gap, mode="nearest"); t[~ok] = np.nan
+        bl = bl | (t > top + 0.5)                # cột bị lấp khe cũng coi như bị che ở frame này
+        raw[f] = (t, bl)
+    out = {}
+    for f in frames:
+        nb = [(raw[g][0], 2.0 if g == f else 1.0) for g in (f - 1, f, f + 1) if g in raw]
+        A = np.array([a for a, _ in nb]); w = np.array([w for _, w in nb])
+        sm = np.nansum(A * w[:, None], 0) / np.maximum(np.sum(~np.isnan(A) * w[:, None], 0), 1e-9)
+        t, bl = raw[f]; sm[np.isnan(t)] = np.nan
+        out[f] = np.where(bl, np.maximum(sm, t), sm)
+    return out
